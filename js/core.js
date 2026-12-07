@@ -3,6 +3,7 @@ import { SESSIONS, MOBILITY, WEEK, SLOTS, PRE_GYM, TARGET, START } from './data/
 import { MEALS } from './data/meals.js';
 import { EXERCISES, ALTS, EQUIPMENT } from './data/exercises.js';
 import { bank, settings, ymd, parseYmd, daysBetween, addDays, today } from './store.js';
+import { mealsOf, mealOf, slotsOf, totalsOf } from './daymath.js';
 
 export const $ = (id) => document.getElementById(id);
 export const qs = (s, r = document) => r.querySelector(s);
@@ -67,18 +68,8 @@ export const monShort = (i) => t(MONTHS[i]);
 export function dateShort(s) { const d = parseYmd(s); return d.getDate() + ' ' + monShort(d.getMonth()); }
 
 /* Meals as the app sees them: the starter bank with his edits and removals, plus what he added */
-export function allMeals() {
-  const b = bank.get();
-  const list = MEALS.filter(m => !b.removed.includes(m.id)).map(m => b.edits[m.id] ? Object.assign({}, m, b.edits[m.id], { id: m.id, starter: true, edited: true }) : Object.assign({ starter: true }, m));
-  return list.concat(b.added.map(m => Object.assign({ added: true }, m)));
-}
-export function mealById(id) {
-  if (id === PRE_GYM.id) return PRE_GYM;
-  const b = bank.get();
-  const s = MEALS.find(m => m.id === id);
-  if (s) return b.edits[id] ? Object.assign({}, s, b.edits[id], { id, starter: true, edited: true }) : Object.assign({ starter: true }, s);
-  return b.added.find(m => m.id === id) || null;
-}
+export function allMeals() { return mealsOf(bank.get()); }
+export function mealById(id) { return mealOf(bank.get(), id); }
 export const mealName = (m) => m ? tr('meals', m.id, 'name', m.name) : '';
 
 export function ex(id) { return EXERCISES[id] ? Object.assign({ id }, EXERCISES[id]) : null; }
@@ -113,25 +104,9 @@ export function hm(s) { const [a, b] = s.split(':').map(Number); return a * 60 +
 export function nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 export function minToHm(m) { m = (m + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
 
-/* The slots for a given day, with the meal picked for each */
-export function daySlots(d = ymd()) {
-  const w = WEEK[dow(d)], st = today.get(), tennis = settings.get().tennis || '18:30';
-  return SLOTS.filter(s => (!s.gymOnly || w.gym) && (!s.tennisOnly || w.tennis) && (!s.noTennisOnly || !w.tennis)).map(s => {
-    const time = s.id === 'fuel' ? minToHm(hm(tennis) - 90) : s.time;
-    let note = s.note;
-    if (s.id === 'breakfast' && !w.gym) note = s.noteRest;
-    if (s.id === 'dinner' && !w.tennis) note = s.noteRest;
-    if (s.id === 'lunch' && !w.tennis) note = 'Your biggest carb portion';
-    const pick = mealById(st.picks[s.id]) || mealById(s.meal) || allMeals().find(m => m.cat === s.cat) || null;
-    return Object.assign({}, s, { time, note, mealObj: pick, eaten: !!st.eaten[s.id] });
-  });
-}
-export function totals() {
-  const st = today.get(); let p = 0, k = 0;
-  for (const s of daySlots()) if (s.eaten && s.mealObj) { p += s.mealObj.p; k += s.mealObj.k; }
-  for (const id of st.extras) { const m = mealById(id); if (m) { p += m.p; k += m.k; } }
-  return { p, k, left: Math.max(0, TARGET.kcal - k), over: Math.max(0, k - TARGET.kcal) };
-}
+/* The slots for a given day, with the meal picked for each (the arithmetic is in daymath.js, shared with the server) */
+export function daySlots(d = ymd()) { return slotsOf(d, today.get(), bank.get(), settings.get().tennis); }
+export function totals() { return totalsOf(ymd(), today.get(), bank.get(), settings.get().tennis); }
 /* What should I eat next: the bank meal that best closes the protein gap within the calories left */
 export function suggest() {
   const { p, k } = totals(), gap = TARGET.protein - p, left = TARGET.kcal - k;

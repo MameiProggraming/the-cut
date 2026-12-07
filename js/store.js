@@ -53,7 +53,7 @@ export const weights = {
 };
 
 /* Today: resets each morning */
-function blankDay(d) { return { date: d, eaten: {}, picks: {}, extras: [], ticks: {}, done: null, swaps: {} }; }
+function blankDay(d) { return { date: d, eaten: {}, picks: {}, extras: [], via: {}, ticks: {}, done: null, swaps: {} }; }
 export const today = {
   get() { const t = read('today', null); const d = ymd(); return t && t.date === d ? Object.assign(blankDay(d), t) : blankDay(d); },
   save(t) { return write('today', t); },

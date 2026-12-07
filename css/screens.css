@@ -474,6 +474,19 @@
 .tog{position:relative;width:52px;height:30px;border-radius:15px;background:var(--bk3);box-shadow:inset 0 0 0 1.5px var(--edge);transition:background-color .2s ease}
 .tog::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--dim);transition:transform .25s var(--out),background-color .2s ease}
 [aria-checked=true] .tog{background:var(--li);box-shadow:none}
+/* Claude: the pairing code is the one thing on the slate, set like a number on the board */
+.cl{margin-top:calc(var(--u)*16)}
+.cl .set-l{margin-top:0}
+.clpair{position:relative;display:grid;justify-items:center;text-align:center;padding:calc(var(--u)*22) calc(var(--w)*16) calc(var(--u)*20);border-radius:calc(var(--u)*2);background:radial-gradient(120% 90% at 50% 0%,rgba(var(--lic),.14),rgba(var(--lic),0) 62%),var(--bk2);box-shadow:inset 0 0 0 1px var(--edge)}
+.clsay{margin:calc(var(--u)*7) 0 0;font-family:var(--serif);font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 9;font-size:calc(var(--u)*21);line-height:1.15;color:var(--bone)}
+.clcode{display:block;margin-top:calc(var(--u)*6);--ts:max(.8px,calc(var(--u)*1));font-size:calc(var(--u)*68);line-height:1;letter-spacing:.02em;color:var(--li);text-shadow:0 0 34px rgba(var(--lic),.42);user-select:all;-webkit-user-select:all}
+.clwait{display:grid;justify-items:center;gap:calc(var(--u)*11);margin:calc(var(--u)*18) 0 0;font-size:max(13px,calc(var(--u)*13.5));line-height:1.4;color:var(--dim);max-width:30ch}
+.clwait i{display:block;width:calc(var(--w)*132);height:1.5px;background:linear-gradient(90deg,rgba(var(--lic),0),rgba(var(--lic),.95),rgba(var(--lic),0)) 0 0/42% 100% no-repeat,var(--edge2);animation:clsweep 1.7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes clsweep{from{background-position:-70% 0,0 0}to{background-position:170% 0,0 0}}
+.clwarn{color:var(--bone)}
+.cl .acts2{margin-top:calc(var(--u)*14)}
+@media (prefers-reduced-motion:reduce){.clwait i{animation:none;background:rgba(var(--lic),.55)}}
+
 [aria-checked=true] .tog::after{transform:translateX(22px);background:var(--ink)}
 [dir=rtl] [aria-checked=true] .tog::after{transform:translateX(-22px)}
 [dir=rtl] .tog::after{left:auto;right:4px}
@@ -617,16 +630,17 @@
   .view[data-view=progress] .vin>:nth-child(4)>.sh2:first-child{column-span:all}
   .view[data-view=progress] .vin>:nth-child(4)>.objv{margin-top:calc(var(--u)*18)}
   .view[data-view=progress] .vin>:nth-child(4)>.sdesc{margin-top:calc(var(--u)*18)!important}  /* Settings across the foot of the page: the switches, the kit his gym has, the backup */
-  .view[data-view=progress] .vin>:nth-child(5){grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--u)*60);align-items:start}
+  .view[data-view=progress] .vin>:nth-child(5){grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto 1fr;column-gap:calc(var(--u)*60);align-items:start}
   .view[data-view=progress] .vin>:nth-child(5)>*{grid-column:1}
   .view[data-view=progress] .vin>:nth-child(5)>.sh2{grid-row:1;margin-top:0!important;font-size:calc(var(--u)*34)!important}
-  .view[data-view=progress] .vin>:nth-child(5)>.set-l{grid-row:2/5}
+  .view[data-view=progress] .vin>:nth-child(5)>.set-l{grid-row:2/6}
   .view[data-view=progress] .vin>:nth-child(5)>:nth-child(3),.view[data-view=progress] .vin>:nth-child(5)>:nth-child(4),.view[data-view=progress] .vin>:nth-child(5)>:nth-child(5){grid-column:2}
   .view[data-view=progress] .vin>:nth-child(5)>:nth-child(4){grid-row:2}
-  .view[data-view=progress] .vin>:nth-child(5)>:nth-child(5){grid-row:3/5}
+  .view[data-view=progress] .vin>:nth-child(5)>:nth-child(5){grid-row:3/6}
   .view[data-view=progress] .vin>:nth-child(5)>:nth-child(6),.view[data-view=progress] .vin>:nth-child(5)>:nth-child(7),.view[data-view=progress] .vin>:nth-child(5)>:nth-child(8){grid-column:3}
   .view[data-view=progress] .vin>:nth-child(5)>:nth-child(7){grid-row:2}
   .view[data-view=progress] .vin>:nth-child(5)>:nth-child(8){grid-row:3}
+  .view[data-view=progress] .vin>:nth-child(5)>.clsec{grid-column:3;grid-row:4;margin-top:calc(var(--u)*14)}
   .view[data-view=progress] .vin>.foot{grid-column:1/-1;grid-row:6;margin:calc(var(--u)*64) 0 0}
 
   /* Cards that grow: they fill the window, the content held to a measure on the axis */

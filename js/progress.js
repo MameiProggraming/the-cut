@@ -4,6 +4,7 @@ import { h, add, $, qs, qsa, t, tr, fmt, fmt1, dateShort, bus, toast, sound, EQU
 import { weights, settings, photos, compress, exportAll, importAll, ymd, addDays, daysBetween, parseYmd } from './store.js';
 import { openLayer, closeTop } from './sheet.js';
 import { PLAN } from './data/program.js';
+import { claudeSec } from './claude.js';
 
 let root, ctx;
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
@@ -240,5 +241,5 @@ function settingsSec() {
         const name = 'the-cut-backup-' + ymd() + '.json', file = new File([blob], name, { type: 'application/json' });
         try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
         const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); toast(t('Backup saved to your downloads.'));
-      } })), imp);
+      } })), imp, claudeSec());
 }

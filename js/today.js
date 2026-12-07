@@ -94,6 +94,8 @@ export function mountToday(el, c) {
   bus.on('today', () => { if (built) { renderRoll(); update(); } });
   bus.on('meals', () => { if (built) { renderFront(); renderRoll(); update(); measureFloor(); apply(); } });
   bus.on('lang', () => { if (built) { el.innerHTML = ''; build(el); fit(); } });
+  /* Food that arrived from Claude opens the light for a beat, the same as a tap */
+  bus.on('flare', () => { if (built) flare(); });
   window.addEventListener('resize', () => { if (isShown()) fit(); });
 }
 function isShown() { return phone.dataset.view === 'today'; }
@@ -288,8 +290,8 @@ function renderRoll() {
     rows.push(h('div.row.meal.extra', { id: 'r-x' + i, 'aria-pressed': 'true' },
       h('span.l', null, h('span.num.time', { text: t('Extra') }), h('span.num.mac', { html: '<b>' + m.p + '</b><small>&#8201;g</small><em>' + fmt(m.k) + ' kcal</em>' })),
       h('span.node', { html: CHECK }),
-      h('span.rr', null, h('span.name', { html: lines.map(amp).join('<br>') }), h('span.note', { text: t('Added from the bank') })),
-      h('button.hit', { type: 'button', 'aria-label': t('Remove {name} from today', { name: mealName(m) }), onclick: () => { day.patch(x => { x.extras.splice(i, 1); }); bus.emit('today'); ctx.toast(t('Removed from today.')); } }),
+      h('span.rr', null, h('span.name', { html: lines.map(amp).join('<br>') }), h('span.note', { text: st.via && st.via[id] > 0 ? t('Told to Claude') : t('Added from the bank') })),
+      h('button.hit', { type: 'button', 'aria-label': t('Remove {name} from today', { name: mealName(m) }), onclick: () => { day.patch(x => { x.extras.splice(i, 1); if (x.via && x.via[id] > 0 && x.via[id] > x.extras.filter(e => e === id).length) x.via[id]--; }); bus.emit('today'); ctx.toast(t('Removed from today.')); } }),
       h('button.nm', { type: 'button', 'aria-label': t('Open {name}', { name: mealName(m) }), onclick: (e) => ctx.openMeal(m, e.currentTarget.parentNode, {}) })));
   });
   /* What should I eat next */

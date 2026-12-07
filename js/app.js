@@ -11,6 +11,7 @@ import { startLive } from './live.js';
 import { closeAll } from './sheet.js';
 import { initPwa } from './pwa.js';
 import { initPrint } from './print.js';
+import { initClaude } from './claude.js';
 
 const phone = $('phone');
 const VIEWS = ['today', 'train', 'eat', 'progress'];
@@ -74,6 +75,7 @@ async function boot() {
 
   initPwa();
   initPrint(() => phone.dataset.view);
+  initClaude();
 
   /* A new morning while the app was left open: the day resets */
   let lastDay = ymd();
