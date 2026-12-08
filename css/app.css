@@ -429,3 +429,9 @@ input,textarea,[contenteditable]{user-select:text;-webkit-user-select:text}
 .row.mob .time{color:var(--ml)}
 .row.mob .node{border-radius:calc(var(--u)*3);box-shadow:inset 0 0 0 2px var(--ml)}
 .row.mob[aria-pressed=true] .node{background:var(--ml);box-shadow:none}
+
+/* The doctor's questions, on the day of the appointment */
+.inter.docq ol{margin:calc(var(--u)*12) auto calc(var(--u)*10);max-width:36em;padding-inline-start:1.3em;text-align:start;font-size:max(14.5px,calc(var(--u)*15));line-height:1.45;color:var(--bone)}
+.inter.docq li+li{margin-top:calc(var(--u)*6)}
+/* Saturday: the line under the intermission wraps, centred, rather than running off both edges */
+.credit.rest span{white-space:normal;text-align:center;text-wrap:balance}

@@ -10,7 +10,47 @@ export const WORKS = {
   'hip-90-90': ['glutes'], 'worlds-greatest-stretch': ['quads', 'hamstrings', 'glutes'], 'couch-stretch': ['quads'], 'cossack-squat': ['quads', 'glutes', 'hamstrings'],
   'deep-squat-hold': ['glutes', 'quads', 'calves'], 'ankle-rocks': ['calves'], 'supine-hamstring-stretch': ['hamstrings', 'calves'], 'pigeon-stretch': ['glutes'],
   'cat-cow': ['lowback', 'traps'], 'thread-the-needle': ['traps', 'reardelts', 'lats'], 'open-book': ['chest', 'obliques'], 'child-pose-side-reach': ['lats', 'obliques'],
-  'sphinx': ['abs', 'lowback'], 'wall-slide': ['traps', 'delts'], 'sleeper-stretch': ['reardelts', 'delts'], 'supine-twist': ['obliques', 'lowback', 'glutes']
+  'sphinx': ['abs', 'lowback'], 'wall-slide': ['traps', 'delts'], 'sleeper-stretch': ['reardelts', 'delts'], 'supine-twist': ['obliques', 'lowback', 'glutes'],
+  /* Programme 2: moves carried over from the first programme and its swaps */
+  'chest-supported-db-row': ['lats', 'traps', 'reardelts', 'biceps'], 'single-arm-cable-row': ['lats', 'traps', 'reardelts', 'biceps', 'obliques'],
+  'hammer-curl': ['biceps', 'forearms'], 'db-romanian-deadlift': ['hamstrings', 'glutes', 'lowback'], 'push-up': ['chest', 'delts', 'triceps', 'abs'],
+  'reverse-crunch': ['abs'], 'reverse-lunge': ['quads', 'glutes'], 'goblet-squat': ['quads', 'glutes'], 'cable-pull-through': ['glutes', 'hamstrings'],
+  'machine-chest-press': ['chest', 'delts', 'triceps'], 'single-arm-cable-pulldown': ['lats', 'biceps'], 'assisted-pull-up': ['lats', 'biceps', 'forearms'],
+  'machine-lateral-raise': ['delts'], 'cable-lateral-raise': ['delts'], 'machine-shoulder-press': ['delts', 'triceps'],
+  'reverse-pec-deck': ['reardelts', 'traps'], 'skull-crusher': ['triceps'],
+  /* Programme 2: Gym A (single leg and lateral), its swaps, the dead bug and the Copenhagen plank with its swaps */
+  'med-ball-scoop-toss': ['obliques', 'glutes', 'abs'], 'cable-lift': ['obliques', 'abs', 'glutes'],
+  'single-leg-leg-press': ['quads', 'glutes'], 'row-machine': ['lats', 'traps', 'reardelts', 'biceps'],
+  'goblet-side-lunge': ['quads', 'glutes'], 'side-step-up': ['quads', 'glutes'],
+  'cable-external-rotation': ['reardelts'], 'side-lying-external-rotation': ['reardelts'],
+  'db-hold': ['forearms', 'traps', 'abs'], 'dead-bug': ['abs', 'obliques'],
+  'copenhagen-plank': ['quads', 'obliques'], 'adductor-machine': ['quads'], 'cable-adduction': ['quads'],
+  /* Programme 2: Gym B (upper body, legs fresh), its swaps, the half-kneeling Pallof press and the prone Y-raise */
+  'med-ball-chest-pass': ['chest', 'triceps', 'delts'],
+  'fast-cable-press': ['chest', 'triceps', 'delts'],
+  'skater-hop': ['glutes', 'quads', 'calves'],
+  'line-hop': ['calves', 'quads', 'glutes'],
+  'landmine-press': ['delts', 'chest', 'triceps', 'obliques'],
+  'incline-press-machine': ['chest', 'delts', 'triceps'],
+  'band-pull-apart': ['reardelts', 'traps'],
+  'single-leg-cable-curl': ['hamstrings', 'calves'],
+  'cable-rope-curl': ['biceps', 'forearms'],
+  'db-wrist-extension': ['forearms'],
+  'band-wrist-extension': ['forearms'],
+  'half-kneeling-pallof': ['abs', 'obliques', 'glutes'],
+  'prone-y-raise': ['traps', 'reardelts', 'delts'],
+  'cable-y-raise': ['traps', 'delts', 'reardelts'],
+  /* Programme 2: Gym C (heavy legs and pull), its swaps and the side plank */
+  'side-bound': ['glutes', 'quads', 'calves'], 'box-jump': ['quads', 'glutes', 'calves'], 'hack-squat': ['quads', 'glutes'],
+  'single-leg-rdl': ['hamstrings', 'glutes'], 'wide-lat-pulldown': ['lats', 'biceps', 'reardelts'],
+  'hip-thrust': ['glutes', 'hamstrings'], 'glute-bridge': ['glutes', 'hamstrings'], 'cable-kickback': ['glutes'],
+  'single-leg-calf-raise': ['calves'], 'seated-calf-raise': ['calves'], 'leg-press-calf-raise': ['calves'], 'side-plank': ['obliques', 'abs'],
+  /* Programme 2: the back routine and the two mobility sessions */
+  'knee-hug-extension': ['lowback', 'glutes', 'hamstrings'], 'lying-pelvic-tilt': ['abs', 'lowback'], 'wall-pelvic-tilt': ['abs', 'glutes'],
+  'half-kneeling-hip-flexor': ['quads', 'glutes'], 'figure-4-stretch': ['glutes'], 'adductor-rock-back': ['hamstrings', 'glutes'],
+  'quadruped-rotation': ['traps', 'obliques', 'chest'], 'cross-body-stretch': ['reardelts', 'traps'],
+  'split-stance-hip-flexor': ['quads', 'glutes'], 'dowel-overhead-reach': ['lats', 'delts', 'abs'], 'doorway-chest-stretch': ['chest', 'delts'],
+  'wrist-stretches': ['forearms']
 };
 export function sessionMuscles(s) { const out = new Set(); s.moves.forEach(m => (WORKS[m.ex] || []).forEach(x => out.add(x))); return out; }
 

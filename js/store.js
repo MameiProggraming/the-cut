@@ -26,7 +26,7 @@ export function addDays(s, n) { const d = parseYmd(s); d.setDate(d.getDate() + n
 export function daysBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 864e5); }
 
 /* Settings */
-const DEFAULT_SETTINGS = { lang: 'en', mute: false, tennis: '18:30', start: '2026-11-03', gym: null };
+const DEFAULT_SETTINGS = { lang: 'en', mute: false, tennis: '18:30', start: '2026-11-03', gym: null, core: false };
 export const settings = {
   get() { return Object.assign({}, DEFAULT_SETTINGS, read('settings', {})); },
   set(patch) { const s = Object.assign(this.get(), patch); write('settings', s); return s; }
@@ -38,12 +38,14 @@ export const bank = {
   save(b) { return write('bank', b); }
 };
 
-/* Last weight lifted per exercise: { kg, date } */
+/* Last weight lifted per exercise: { kg, date, top }. top: every set reached the top of the rep range at that
+   weight, so next time the app suggests the next step up. A new weight clears it. */
 export const lifts = {
   all() { return read('lifts', {}); },
   get(id) { return this.all()[id] || null; },
   set(id, kg) { const a = this.all(); a[id] = { kg, date: ymd() }; write('lifts', a); return a[id]; },
-  touch(id) { const a = this.all(); if (a[id]) { a[id].date = ymd(); write('lifts', a); } else { a[id] = { kg: null, date: ymd() }; write('lifts', a); } }
+  touch(id) { const a = this.all(); if (a[id]) { a[id].date = ymd(); write('lifts', a); } else { a[id] = { kg: null, date: ymd() }; write('lifts', a); } },
+  top(id, on) { const a = this.all(); a[id] = Object.assign(a[id] || { kg: null }, { date: ymd(), top: !!on }); write('lifts', a); return a[id]; }
 };
 
 /* Morning weigh-ins: [{ d:'2026-11-10', kg:71.6 }] sorted by date */

@@ -1,10 +1,11 @@
 /* Today. The day is a film in three scenes and protein is the light: each part of the day is a one-sheet,
    eating opens the exposure, and the day below is a credit roll on one centre axis. Scrolling closes the
    frame down to a pinned 2.39:1 strip. Saturday's scene is the intermission. */
-import { h, $, qs, qsa, clamp, lerp, reduce, fmt, t, tr, mealName, dayName, dayShort, monShort, weekNo, dow, sessionFor, mobFor, mobMinutes,
+import { h, $, qs, qsa, clamp, lerp, reduce, fmt, t, tr, mealName, dayName, dayShort, monShort, weekNo, dow, sessionFor, mobFor, mobMinutes, backFor, plan, BACK,
   daySlots, totals, suggest, hm, nowMin, minToHm, WEEK, TARGET, CHECK, CHEV, setNum, setNumRaw, bus, mealById, exName, ex, sound } from './core.js';
 import { today as day, settings, flags, ymd } from './store.js';
 import { sessName } from './train.js';
+import { GYM_TIME, DOCTOR, phaseOf } from './data/program.js';
 
 const LAYOUT = 1040, K0 = .6;
 /* The camera. Every shot is an anchor point in source pixels, where it lands on screen, a scale and a roll.
@@ -30,6 +31,8 @@ let root, phone, scroller, proj, front, pinbar, spill, S = {}, scenes = [], mode
 let W = 0, PH = 0, H1 = 0, B1 = 0, U = 1, ST = 0, AW = 0, X0 = 0, desk = false, heat = 0, scrollY = 0, ctx = null, built = false, started = false;
 let ticking = false, lastY = 0, dir = 1, touching = false, settleT, clockT;
 
+/* The week as Train counts it: Programme 2's ten weeks, then the cut's own count once they are done */
+function progWeek() { const ph = phaseOf(ymd()); return ph.n >= 1 && ph.n <= 10 ? t('Week {n} of 10', { n: ph.n }) : t('Week {n}', { n: weekNo() }); }
 function img(src, box) { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = src; i.dataset.box = box.join(','); return i; }
 function camEl(k, hiToo) {
   const c = CAM[k], cam = h('div.cam'), lo = h('div.lo');
@@ -134,7 +137,7 @@ function build(el) {
       h('div.r', null, h('span.num.v.cd', { text: '00:00:00' }), h('span.lab.pinCut', { text: t('caffeine to 14:00') }))));
 
   const strip = h('div.strip', { role: 'group', 'aria-label': t('Part of the day') }, ...scenes.map(k => {
-    const tm = k === 'gym' ? '07:00' : k === 'tennis' ? minToHm(hm(settings.get().tennis || '18:30') - 90) : k === 'rest' ? t('Rest') : (eatSlot() || {}).time || '13:00';
+    const tm = k === 'gym' ? GYM_TIME : k === 'tennis' ? minToHm(hm(settings.get().tennis || '18:30') - 90) : k === 'rest' ? t('Rest') : (eatSlot() || {}).time || '13:00';
     const thumb = k === 'rest' ? h('span.th', null, h('i.curtain.mini')) : h('span.th', null, h('img', { src: 'art/' + k + '-t.webp', alt: '' }));
     const lbl = { gym: t('Gym'), eat: t('Eat'), tennis: t('Tennis'), rest: t('Rest day') }[k];
     return h('button', { type: 'button', 'data-go': k, 'aria-pressed': String(k === mode), 'aria-label': lbl + ', ' + tm, onclick: () => go(k) }, thumb, h('span.tm', { text: tm }));
@@ -142,7 +145,7 @@ function build(el) {
 
   front = h('div.front', null,
     h('header.head', null,
-      h('div.when', null, h('b', { text: dayShort(d.getDay()) + ' ' + d.getDate() + ' ' + monShort(d.getMonth()) }), h('span.lab', { text: t('Week {n}', { n: weekNo() }) })),
+      h('div.when', null, h('b', { text: dayShort(d.getDay()) + ' ' + d.getDate() + ' ' + monShort(d.getMonth()) }), h('span.lab', { text: progWeek() })),
       scenes.length > 1 ? strip : h('span')),
     h('div.fronts'),
     h('div.board', null,
@@ -182,15 +185,22 @@ function build(el) {
 }
 
 /* The front of the one-sheet for each scene: billing, the action, and the first credit */
+/* The gym credit: the sets most moves take this phase, and the widest rep range */
+function setScheme(moves) {
+  const cnt = {}; let lo = 99, hi = 0;
+  moves.forEach(m => { if (m.power) return; cnt[m.sets] = (cnt[m.sets] || 0) + 1; if (m.unit) return; const r = String(m.reps).match(/(\d+)(?:\D+(\d+))?/); if (r) { lo = Math.min(lo, +r[1]); hi = Math.max(hi, +(r[2] || r[1])); } });
+  const sets = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || b - a)[0] || 3;
+  return { sets, lo: lo === 99 ? 8 : lo, hi: hi || 15 };
+}
 function renderFront() {
   const fr = qs('.fronts', front), acts = qs('.acts', front), nx = qs('.nexts', front);
   fr.innerHTML = ''; acts.innerHTML = ''; nx.innerHTML = '';
   const st = day.get(), sess = sessionFor();
   if (S.gym && sess) {
-    const n = sess.moves.length;
-    fr.append(h('div.credit.gym', null, h('span', { text: t('Session {s}, {n} moves', { s: sess.id, n }) }), h('span', { html: '<b>3 <i class="j">&times;</i> 8<i class="j">&ndash;</i>15</b>' })));
+    const ps = plan(sess), own = ps.moves.filter(m => !m.br), sc = setScheme(own);
+    fr.append(h('div.credit.gym', null, h('span', { text: t('Session {s}, {n} moves', { s: sess.id, n: own.length }) + ' · ' + tr('phases', ps.phase.id, 'short', ps.phase.short) }), h('span', { html: '<b>' + sc.sets + ' <i class="j">&times;</i> ' + sc.lo + '<i class="j">&ndash;</i>' + sc.hi + '</b>' })));
     const done = st.done === sess.id;
-    acts.append(h('div.act.gym', null, h('button.go#start', { type: 'button', 'aria-pressed': String(done), html: CHECK + '<span>' + (done ? t('Done') : t('Start')) + '</span>', onclick: () => ctx.startLive(sess) })));
+    acts.append(h('div.act.gym', null, h('button.go#start', { type: 'button', 'aria-pressed': String(done), html: CHECK + '<span>' + (done ? t('Done') : t('Start')) + '</span>', onclick: () => ctx.startLive(ps) })));
     const first = daySlots().find(s => !s.optional);
     if (first) nx.append(nextBtn('gym', 'r-' + first.id, first.time, mealName(first.mealObj), first.mealObj.p + ' g'));
   }
@@ -215,8 +225,9 @@ function renderFront() {
     nx.append(nextBtn('tennis', 'r-lmnt', '', t('LMNT, 1 packet'), null, t('before you walk on court')));
   }
   if (S.rest) {
-    fr.append(h('div.credit.rest', null, h('span', { text: t('Saturday. Rest, and fifteen easy minutes of mobility.') })));
-    acts.append(h('div.act.rest', null, h('button.go', { type: 'button', html: '<span>' + t('Plan the shop') + '</span>', onclick: () => ctx.openShop() })));
+    const br = plan(BACK), bdone = st.done === BACK.id;
+    fr.append(h('div.credit.rest', null, h('span', { text: t('Saturday. Rest, and {n} easy minutes of the back routine.', { n: mobMinutes(br) }) })));
+    acts.append(h('div.act.rest', null, h('button.go', { type: 'button', 'aria-pressed': String(bdone), html: CHECK + '<span>' + (bdone ? t('Done') : t('Back routine')) + '</span>', onclick: () => ctx.startLive(br) }), h('button.ghost', { type: 'button', text: t('Plan the shop'), onclick: () => ctx.openShop() })));
     const ns = 'Sunday';
     nx.append(nextBtn('rest', 'r-breakfast', '', t('Tomorrow'), null, t('Tennis, {t}', { t: settings.get().tennis || '18:30' })));
   }
@@ -257,13 +268,14 @@ function renderRoll() {
     return h('button.row.tick', { type: 'button', id: 'r-' + id, 'aria-pressed': String(on), onclick: (e) => { day.patch(x => { x.ticks[id] = !x.ticks[id]; }); e.currentTarget.setAttribute('aria-pressed', String(!on)); sound('click'); bus.emit('today'); } },
       h('span.l', null, h('span.num.time', { text: time })), h('span.node', { html: CHECK }), h('span.rr', null, h('span.name', { text: name }), h('span.note', { text: note })));
   };
-  const mob = mobFor();
+  const mob0 = mobFor() || backFor(), mob = mob0 ? plan(mob0) : null;
+  if (ymd() === DOCTOR.date) rows.push(h('div.inter.docq#r-doc', null, h('span.a', { text: t('The doctor today') }), h('ol', null, ...DOCTOR.qs.map((q, i) => h('li', { text: tr('doctor', 'q' + i, 'v', q) }))), h('span.note', { text: t('Once cleared, turn on Extra core in Settings.') })));
   if (mob) {
     const on = st.done === mob.id;
     rows.push(h('button.row.tick.mob', { type: 'button', id: 'r-mob', 'aria-pressed': String(on), style: { '--ml': mob.light },
-      'aria-label': t('Mobility {s}, {name}, about {n} minutes. Start', { s: mob.id, name: sessName(mob), n: mobMinutes(mob) }), onclick: () => ctx.startLive(mob) },
+      'aria-label': (mob.back ? t('Back routine') : t('Mobility {s}', { s: mob.id })) + ', ' + t('{name}, about {n} minutes. Start', { name: sessName(mob), n: mobMinutes(mob) }), onclick: () => ctx.startLive(mob) },
       h('span.l', null, h('span.num.time', { text: mob.id })), h('span.node', { html: CHECK }),
-      h('span.rr', null, h('span.name', { text: sessName(mob) }), h('span.note', { text: on ? t('Done today') : w.tennis ? t('Mobility, about {n} min. Any time before tennis.', { n: mobMinutes(mob) }) : t('Mobility, about {n} min. Any time today.', { n: mobMinutes(mob) }) }))));
+      h('span.rr', null, h('span.name', { text: sessName(mob) }), h('span.note', { text: on ? t('Done today') : mob.back ? t('The back routine, about {n} min. Easy, any time today.', { n: mobMinutes(mob) }) : w.tennis ? t('Mobility and the back routine, about {n} min. Any time before tennis.', { n: mobMinutes(mob) }) : t('Mobility and the back routine, about {n} min. Any time today.', { n: mobMinutes(mob) }) }))));
   }
   for (const s of slots) {
     if (s.id === 'breakfast' || (s.id === 'pre')) { rows.push(mealRow(s)); if (s.id === 'breakfast') rows.push(tick('creatine', '5 g', t('Creatine'), t('Any time'))); continue; }

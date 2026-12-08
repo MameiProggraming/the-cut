@@ -786,3 +786,116 @@
 .kitchen .lbody>*{flex-shrink:0}
 .kitchen .exsheet{display:grid;gap:calc(var(--u)*14)}
 .kseg button{justify-content:center;text-align:center}
+
+/* Programme 2: six reels (three gym, two mobility, the back routine), the ten weeks as a strip of film,
+   this week's switches, bracketed pairs, the warm-up, the rules and the first programme kept at the foot */
+.reelseg.six{grid-template-columns:repeat(3,1fr)}
+.reelseg.six button.mob{min-height:calc(var(--u)*60)}
+.reelseg.six button.mob b{font-size:calc(var(--u)*30)}
+.phase{margin-top:calc(var(--u)*34)}
+.pweeks{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:9px 3px;background:var(--bk2);border-radius:calc(var(--u)*2)}
+.pweeks::before,.pweeks::after{content:"";position:absolute;left:4px;right:4px;height:3px;background:repeating-linear-gradient(90deg,var(--bk3) 0 5px,transparent 5px 11px);opacity:.9}
+.pweeks::before{top:3px}
+.pweeks::after{bottom:3px}
+.pweeks i{display:grid;place-items:center;height:calc(var(--u)*40);min-height:34px;border-radius:1px;background:var(--bk);box-shadow:inset 0 0 0 1px var(--edge2);font-style:normal}
+.pweeks i .num{--ts:max(.4px,calc(var(--u)*.5));font-weight:800;font-size:max(13px,calc(var(--u)*15));color:var(--dim)}
+.pweeks i.light,.pweeks i.check{background:repeating-linear-gradient(135deg,var(--bk) 0 4px,var(--bk2) 4px 7px)}
+.pweeks i.past{background:rgba(var(--lic),.28);box-shadow:none}
+.pweeks i.past .num{color:var(--bone)}
+.pweeks i.now{background:var(--li);box-shadow:0 0 22px rgba(var(--lic),.45)}
+.pweeks i.now .num{color:var(--ink)}
+.plabs{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:calc(var(--u)*7);padding:0 3px}
+.plabs .lab{padding-top:5px;box-shadow:inset 0 1px 0 var(--edge);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(11.5px,calc(var(--u)*12))}
+.ptxt{margin-top:calc(var(--u)*18)}
+.ptxt .sh2{font-size:calc(var(--u)*24);color:var(--li)}
+.wadj{margin-top:calc(var(--u)*34)}
+.wadj>.sh2{font-size:calc(var(--u)*24)}
+.wlab{display:block;margin-top:calc(var(--u)*12)}
+.wseg{margin-top:calc(var(--u)*8)}
+.wseg button{flex:1}
+.wnote{margin-top:calc(var(--u)*10)}
+.wflare{margin-top:calc(var(--u)*10);box-shadow:0 1px 0 var(--edge2),0 -1px 0 var(--edge2)}
+.mvrow{position:relative}
+.mvrow.pa::before,.mvrow.pb::before{content:"";position:absolute;inset-inline-start:calc(var(--w)*-11);width:5px;border:0 solid rgba(var(--lic),.75);border-inline-start-width:2px}
+.mvrow.pa::before{top:50%;bottom:-1px;border-top-width:2px}
+.mvrow.pb::before{top:0;bottom:50%;border-bottom-width:2px}
+.mvrow.pa{box-shadow:0 1px 0 rgba(var(--lic),.1)}
+.mvrow.pa .ix,.mvrow.pb .ix,.mvrow.pw .ix{color:var(--li)}
+.mvrow .lab.up{color:var(--li)}
+.mvrow.br .ix{color:var(--bl)}
+.brhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:calc(var(--u)*26);padding-bottom:calc(var(--u)*9);box-shadow:0 1px 0 var(--bl)}
+.brhead .lab:first-child{color:var(--bl);font-weight:600}
+.warm summary{display:grid;grid-template-columns:calc(var(--w)*34) 1fr auto;gap:calc(var(--w)*10);align-items:center;min-height:calc(var(--u)*68);padding:calc(var(--u)*8) 0;box-shadow:0 1px 0 var(--edge2);cursor:pointer;list-style:none}
+.warm summary::-webkit-details-marker{display:none}
+.warm summary .nm{font-family:var(--serif);font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 9;font-size:calc(var(--u)*19);line-height:1.12}
+.warm summary .lab{display:block;margin-top:calc(var(--u)*3)}
+.warm summary .ix{--ts:max(.4px,calc(var(--u)*.5));font-weight:800;font-size:calc(var(--u)*17);color:var(--dim)}
+.warm summary .rp .num{--ts:max(.5px,calc(var(--u)*.6));font-weight:800;font-size:calc(var(--u)*22);white-space:nowrap}
+.warm[open] summary .nm{color:var(--li)}
+.warm ol{list-style:none;margin:0;padding:calc(var(--u)*4) 0 calc(var(--u)*8);padding-inline-start:calc(var(--w)*44)}
+.warm li{display:flex;justify-content:space-between;gap:12px;padding:calc(var(--u)*8) 0;box-shadow:0 1px 0 var(--edge2);font-size:max(14.5px,calc(var(--u)*15));line-height:1.35;color:var(--dim)}
+.warm li .num{color:var(--bone);font-weight:600;white-space:nowrap}
+.rules .callout+.callout{margin-top:calc(var(--u)*10)}
+.rules .callout p+p{margin-top:calc(var(--u)*8)}
+.callout.lead{background:radial-gradient(90% 120% at 0% 0%,rgba(var(--lic),.14),rgba(var(--lic),0));box-shadow:inset 0 0 0 1px rgba(var(--lic),.35)}
+.callout .backrule{color:var(--bone)}
+.callout.doc ol{margin:calc(var(--u)*6) 0 0;padding-inline-start:1.3em;font-size:max(14.5px,calc(var(--u)*15));line-height:1.45;color:var(--dim)}
+.callout.doc li+li{margin-top:calc(var(--u)*5)}
+.upnote{margin:calc(var(--u)*12) var(--m) 0;padding:calc(var(--u)*12) calc(var(--w)*14);border-radius:calc(var(--u)*2);background:rgba(var(--lic),.13);font-size:max(15px,calc(var(--u)*15.5));line-height:1.4}
+.v1{padding-bottom:calc(var(--u)*10)}
+.v1 summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:calc(var(--u)*68);box-shadow:0 1px 0 var(--edge2),0 -1px 0 var(--edge2);cursor:pointer;list-style:none}
+.v1 summary::-webkit-details-marker{display:none}
+.v1 summary .sh2{display:block;font-size:calc(var(--u)*24)}
+.v1 summary .lab{display:block;margin-top:calc(var(--u)*3)}
+.chev{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--edge);transition:transform .3s var(--out)}
+.chev svg{width:18px;height:18px;fill:none;stroke:var(--bone);stroke-width:2.2;stroke-linecap:round}
+details[open] .chev{transform:rotate(45deg)}
+.v1 details>.sdesc{margin-top:calc(var(--u)*14)}
+.v1s{margin-top:calc(var(--u)*24)}
+.v1s h3{display:flex;align-items:baseline;gap:calc(var(--w)*10);margin:0;font-family:var(--serif);font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 9;font-size:calc(var(--u)*19)}
+.v1s h3 .num{font-weight:900;color:var(--dim)}
+.v1s h3 .lab{margin-inline-start:auto;font-family:var(--sans)}
+.v1s ul{list-style:none;margin:calc(var(--u)*6) 0 0;padding:0}
+.v1s li{display:flex;justify-content:space-between;gap:12px;padding:calc(var(--u)*8) 0;box-shadow:0 1px 0 var(--edge2);font-size:max(14.5px,calc(var(--u)*15));color:var(--dim)}
+.v1s li .num{color:var(--bone);white-space:nowrap}
+[dir=rtl] .warm summary,[dir=rtl] .v1 summary{text-align:right}
+@media (min-width:900px){
+  .view[data-view=train] .vin>:nth-child(6){grid-column:1/-1;grid-row:4}
+  .reelseg.six{grid-template-columns:repeat(6,1fr)}
+  .reelseg.six button.mob{min-height:calc(var(--u)*76)}
+  .v1g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--u)*40)}
+  .warm summary:hover .nm{color:var(--li)}
+}
+
+/* Live, programme 2: the warm-up page, the top-of-range mark, the back routine's cells and the soft leader */
+.lvweight .v .lab.up{color:var(--li);margin-top:4px}
+.lvtop{display:inline-flex;align-items:center;gap:6px;margin-top:calc(var(--u)*8);min-height:36px;padding:0 12px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--edge);font-size:max(13px,calc(var(--u)*13.5));color:var(--dim);transition:background-color .2s ease,color .2s ease}
+.lvtop svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+.lvtop[aria-pressed=true]{background:var(--li);color:var(--ink);box-shadow:none;font-weight:600}
+.lvtop[aria-pressed=true] svg{opacity:1}
+.lvprog i.br{background:rgba(159,224,176,.26)}
+.lvprog i.br.done{background:#9FE0B0}
+.lvprog i.br.now{background:var(--bone)}
+.leader.soft{background:rgba(var(--bkc),.9)}
+.wul{position:relative;flex:1;min-height:0;overflow:auto;margin:calc(var(--u)*14) var(--m) 0;display:grid;align-content:start}
+.wu{display:grid;grid-template-columns:26px 1fr auto;gap:calc(var(--w)*10);align-items:center;min-height:max(48px,calc(var(--u)*52));box-shadow:0 1px 0 var(--edge2);text-align:start;font-size:max(15px,calc(var(--u)*16));font-weight:500}
+.wu svg{width:20px;height:20px;fill:none;stroke:var(--dim);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:opacity .2s ease}
+.wu .num{font-weight:700;color:var(--li);white-space:nowrap}
+.wu[aria-pressed=true] svg{stroke:var(--li);opacity:1}
+.wu[aria-pressed=true] .wt{color:var(--dim)}
+.wurule{position:relative;margin:calc(var(--u)*12) var(--m) 0;font-size:max(13.5px,calc(var(--u)*14));line-height:1.4;color:var(--dim)}
+@media (min-width:900px){
+  .lvwarm .wul{grid-column:2;grid-row:3/6;margin:calc(var(--u)*24) 0 0}
+  .lvwarm .wurule{grid-column:2;grid-row:6;margin-inline:0}
+  .lvwarm .lvacts{grid-column:2;grid-row:7}
+}
+
+/* Train hero on phones: the session letter sits higher and smaller, so a long title (Heavy Legs & Pull, M2) never runs into it */
+@media (max-width:899px){.train-hero .sletter{top:calc(var(--st) + var(--u)*26);font-size:calc(var(--u)*118)}.train-hero .sletter.two{font-size:calc(var(--u)*88)}}
+/* Live head: the dose keeps to one line on its own; the rest, effort and hint labels flow under it */
+.lvhead .meta{flex-wrap:wrap;row-gap:calc(var(--u)*4)}
+.lvhead .meta .num{flex-basis:100%;white-space:nowrap}
+/* Right to left: the cue number sits at the outer edge of its column, clear of the text */
+[dir=rtl] .cues b{text-align:right}
+/* Wide screen: the Train title wraps before it reaches the session letter */
+@media (min-width:900px){.train-hero .vttl{max-width:calc(var(--u)*540);text-wrap:balance}}

@@ -227,6 +227,7 @@ function settingsSec() {
     h('div.set-l', null,
       row(t('Language'), lang() === 'ar' ? 'English' : 'العربية', h('span.val', { text: lang() === 'ar' ? 'العربية' : 'English' }), { onclick: () => { settings.set({ lang: lang() === 'ar' ? 'en' : 'ar' }); location.reload(); } }),
       row(t('Sound'), t('A click on each set, a pock when rest ends'), h('span.tog'), { role: 'switch', 'aria-checked': String(!st.mute), onclick: (e) => { const m = !settings.get().mute; settings.set({ mute: m }); e.currentTarget.setAttribute('aria-checked', String(!m)); if (!m) sound('pock'); } }),
+      row(t('Extra core'), t('Dead bug, Pallof press and side plank, just before the back routine. Turn on once the doctor clears them.'), h('span.tog'), { role: 'switch', 'aria-checked': String(!!st.core), onclick: (e) => { const c = !settings.get().core; settings.set({ core: c }); e.currentTarget.setAttribute('aria-checked', String(c)); sound('click'); toast(c ? t('Extra core is on: one move before the back routine in each gym session.') : t('Extra core is off.')); bus.emit('today'); } }),
       h('div.set-r', null, h('span', null, h('b', { text: t('Tennis starts') }), h('span.lab', { text: t('Pre-tennis meal is 90 minutes before') })), sel),
       h('div.set-r', null, h('span', null, h('b', { text: t('Programme start') }), h('span.lab', { text: t('Sets the week number') })), startIn)),
     h('h3.sh2', { style: { marginTop: 'calc(var(--u)*30)', fontSize: 'calc(var(--u)*22)' }, text: t('My gym has') }),

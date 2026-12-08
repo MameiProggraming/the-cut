@@ -2,6 +2,10 @@
    every move. The figure is jointed, so limbs keep their length and the live session can play the move
    between its two frames. Matching the photo-real avatars across every exercise would need an illustrator
    or an image generator; this is the clean line-art version of the same figure. */
+import * as P0 from './poses/gym-a.js';
+import * as P1 from './poses/gym-b.js';
+import * as P2 from './poses/gym-c.js';
+import * as P3 from './poses/floor.js';
 
 const R = Math.PI / 180, FLOOR = 97;
 const L = { torso: 30, neck: 12, ua: 17, fa: 15, th: 24, sh: 23, ft: 8 };
@@ -59,7 +63,7 @@ export const POSES = {
   'back-squat': { props: ['barback'], a: S({ a1: [-34, 128], a2: [-30, 128] }), b: Object.assign({}, SQUAT, { t: 40, a1: [-4, 132], a2: [-2, 132] }) },
   'incline-db-press': { props: ['incline', 'db1', 'db2'], a: Object.assign({}, INCL, { a1: [182, 0], a2: [178, 0] }), b: Object.assign({}, INCL, { a1: [44, 136, .8], a2: [40, 136, .8] }) },
   'incline-smith-press': { props: ['incline', 'smith', 'bar1'], a: Object.assign({}, INCL, { a1: [182, 0], a2: [178, 0] }), b: Object.assign({}, INCL, { a1: [44, 136, .8], a2: [40, 136, .8] }) },
-  'machine-chest-press': { props: ['seatback', 'handle1'], a: Object.assign({}, SEAT, { a1: [-40, 128, .9], a2: [-44, 128, .9] }), b: Object.assign({}, SEAT, { a1: [86, 6], a2: [82, 6] }) },
+  'machine-chest-press': { props: ['seatback', 'handle1'], a: Object.assign({}, SEAT, { a1: [-40, 128, .9], a2: [-44, 128, .9] }), b: Object.assign({}, SEAT, { a1: [86, 6, 1], a2: [82, 6, 1] }) },
   'feet-elevated-push-up': { props: ['benchfeet'], a: { ground: false, x: 46, y: 60, t: 101, l1: [-101, 0, -10], l2: [-99, 0, -10], a1: [-1, 0], a2: [-4, 0] }, b: { ground: false, x: 44, y: 75, t: 96, l1: [-98, 0, -10], l2: [-96, 0, -10], a1: [-118, 132], a2: [-122, 134] } },
   'lat-pulldown': { props: ['pulldown', 'cableup1'], a: Object.assign({}, SEAT, { t: -4, a1: [176, 4], a2: [172, 4] }), b: Object.assign({}, SEAT, { t: -16, a1: [8, 158, .7], a2: [4, 158, .7] }) },
   'assisted-pull-up': { props: ['assist', 'pullbar'], a: { ground: false, x: 50, y: 59, t: 0, l1: [70, 152, 180], l2: [66, 150, 180], a1: [178, 0], a2: [176, 0] }, b: { ground: false, x: 50, y: 50, t: 0, l1: [70, 152, 180], l2: [66, 150, 180], a1: [12, 164, .55], a2: [8, 164, .55] } },
@@ -70,7 +74,7 @@ export const POSES = {
   'lateral-raise': { view: 'front', props: ['fdb'], a: { arms: [10, 6] }, b: { arms: [86, 8] } },
   'cable-lateral-raise': { view: 'front', props: ['fcable'], a: { arms: [-6, 4], one: true }, b: { arms: [84, 6], one: true } },
   'machine-lateral-raise': { view: 'front', props: ['fseat'], a: { arms: [8, 80], sit: true }, b: { arms: [84, 80], sit: true } },
-  'pallof-press': { props: ['cablemid1'], a: S({ l1: [8, 10, 0], l2: [-8, 10, 0], a1: [36, 110, .8], a2: [32, 110, .8] }), b: S({ l1: [8, 10, 0], l2: [-8, 10, 0], a1: [88, 2], a2: [84, 2] }) },
+  'pallof-press': { props: ['cablemid1'], a: S({ l1: [8, 10, 0], l2: [-8, 10, 0], a1: [36, 110, .8], a2: [32, 110, .8] }), b: S({ l1: [8, 10, 0], l2: [-8, 10, 0], a1: [88, 2, 1], a2: [84, 2, 1] }) },
   'band-pallof-press': { props: ['bandmid1'], a: S({ l1: [8, 10, 0], l2: [-8, 10, 0], a1: [36, 110, .8], a2: [32, 110, .8] }), b: S({ l1: [8, 10, 0], l2: [-8, 10, 0], a1: [88, 2], a2: [84, 2] }) },
   'plank-shoulder-tap': { props: [], a: { ground: false, x: 50, y: 64, t: 90, l1: [-90, 0, -70], l2: [-88, 0, -70], a1: [0, 0], a2: [-4, 0] }, b: { ground: false, x: 50, y: 64, t: 90, l1: [-90, 0, -70], l2: [-88, 0, -70], a1: [30, 150, .6], a2: [-2, 0] } },
   'farmers-carry': { props: ['db1', 'db2'], a: S({ a1: [2, 0], a2: [-2, 0] }), b: Object.assign({}, WALK, { a1: [4, 0], a2: [-2, 0] }) },
@@ -107,7 +111,7 @@ export const POSES = {
   'standing-db-press': { props: ['db1', 'db2'], a: S({ a1: [100, 80, .8], a2: [96, 80, .8] }), b: S({ a1: [176, 2], a2: [172, 2] }) },
   'single-arm-db-row': { props: ['rowbench', 'db1'], a: { ground: false, x: 34, y: 58, t: 92, l1: [-2, 6, 0, 1.03], l2: [4, 92, -80], a1: [0, 0], a2: [6, 0] }, b: { ground: false, x: 34, y: 58, t: 92, l1: [-2, 6, 0, 1.03], l2: [4, 92, -80], a1: [-70, 74, .9], a2: [6, 0] } },
   't-bar-row': { props: ['tbar'], a: HINGE(50, { l1: [14, 34, 0], l2: [8, 32, 0], a1: [2, 0], a2: [-2, 0] }), b: HINGE(50, { l1: [14, 34, 0], l2: [8, 32, 0], a1: [-58, 76, .9], a2: [-62, 76, .9] }) },
-  'chest-supported-db-row': { props: ['proneincline', 'db1', 'db2'], a: { ground: false, x: 40, y: 64, t: 58, l1: [-22, 10, 0], l2: [-26, 10, 0], a1: [0, 0], a2: [-4, 0] }, b: { ground: false, x: 40, y: 64, t: 58, l1: [-22, 10, 0], l2: [-26, 10, 0], a1: [-70, 80, .9], a2: [-74, 80, .9] } },
+  'chest-supported-db-row': { props: ['proneincline', 'db1', 'db2'], a: { x: 40, t: 58, l1: [-38, 12, -30], l2: [-42, 12, -30], a1: [0, 0, 1, 1], a2: [-4, 0, 1, 1] }, b: { x: 40, t: 58, l1: [-38, 12, -30], l2: [-42, 12, -30], a1: [-70, 80, .9, .9], a2: [-74, 80, .9, .9] } },
   'single-arm-cable-row': { props: ['cablemid1'], a: S({ l1: [16, 10, 0], l2: [-14, 10, 0], a1: [88, 2], a2: [-6, 10] }), b: S({ l1: [16, 10, 0], l2: [-14, 10, 0], a1: [-46, 120, .9], a2: [-6, 10] }) },
   'db-curl': { props: ['db1', 'db2'], a: S({ a1: [2, 4], a2: [-2, 4] }), b: S({ a1: [6, 146], a2: [2, 146] }) },
   'ez-bar-curl': { props: ['bar1'], a: S({ a1: [6, 6], a2: [2, 6] }), b: S({ a1: [8, 144], a2: [4, 144] }) },
@@ -179,10 +183,16 @@ function dbH(p, rot) { return '<g class="kit w" transform="translate(' + f(p[0])
 function dbV(p) { return '<g class="kit w" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><rect x="-3.4" y="-9" width="6.8" height="5" rx="1.6"/><rect x="-3.4" y="4" width="6.8" height="5" rx="1.6"/><path d="M0 -4V4" stroke-width="2.2"/></g>'; }
 function kb(p) { return '<g class="kit w" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><path d="M-3 -1.5C-3 -6 3 -6 3 -1.5" fill="none" stroke-width="2"/><circle cx="0" cy="5" r="5.4"/></g>'; }
 function plate(p, r) { return '<circle class="kit w" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + (r || 6.4) + '"/><circle class="kit hole" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="1.5"/>'; }
+/* More kit, drawn by name: each returns { back, fr } for a solved pose. Side-view and front-view props alike. */
+const H = { f, line, poly, dbH, dbV, kb, plate, FLOOR, R };
+export const PROPS = {};
+/* Programme 2: the drawings for its new moves live in poses/ */
+for (const P of [P0, P1, P2, P3]) { Object.assign(POSES, P.POSES); Object.assign(PROPS, P.PROPS); }
 function kit(m, j) {
   let back = '', fr = '';
   const fl = (x1, x2) => '<path class="kit" d="M' + x1 + ' ' + (FLOOR + 1.6) + 'H' + x2 + '" stroke-width="1.4"/>';
   for (const k of m.props || []) {
+    if (PROPS[k]) { const o = PROPS[k](j, m, H) || {}; back += o.back || ''; fr += o.fr || ''; continue; }
     if (j.front) {
       if (k === 'fdb') fr += dbH(j.r.hand, 90) + dbH(j.l.hand, 90);
       if (k === 'fcable') fr += line(j.r.hand, [12, FLOOR - 4], 1.2, 'kit cable') + dbH(j.r.hand, 90).replace('w"', 'w small"');

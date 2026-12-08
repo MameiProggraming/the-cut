@@ -1,8 +1,8 @@
 /* Shared helpers: elements, language, the data as the app sees it, the day's plan, sound and the toast. */
-import { SESSIONS, MOBILITY, WEEK, SLOTS, PRE_GYM, TARGET, START } from './data/program.js';
+import { SESSIONS, MOBILITY, BACK, WEEK, SLOTS, PRE_GYM, TARGET, START, planFor, phaseOf, v2Week, pairOf } from './data/program.js';
 import { MEALS } from './data/meals.js';
 import { EXERCISES, ALTS, EQUIPMENT } from './data/exercises.js';
-import { bank, settings, ymd, parseYmd, daysBetween, addDays, today } from './store.js';
+import { bank, settings, flags, ymd, parseYmd, daysBetween, addDays, today } from './store.js';
 import { mealsOf, mealOf, slotsOf, totalsOf } from './daymath.js';
 
 export const $ = (id) => document.getElementById(id);
@@ -74,7 +74,7 @@ export const mealName = (m) => m ? tr('meals', m.id, 'name', m.name) : '';
 
 export function ex(id) { return EXERCISES[id] ? Object.assign({ id }, EXERCISES[id]) : null; }
 export const exName = (e) => e ? tr('exercises', e.id, 'name', e.name) : '';
-export { SESSIONS, MOBILITY, WEEK, SLOTS, TARGET, EXERCISES, ALTS, EQUIPMENT, START };
+export { SESSIONS, MOBILITY, BACK, WEEK, SLOTS, TARGET, EXERCISES, ALTS, EQUIPMENT, START, phaseOf, v2Week, pairOf };
 
 /* My gym: which equipment it has. Unknown means assume yes. */
 export function hasEquipment(e) {
@@ -93,9 +93,40 @@ export function dow(d = ymd()) { return parseYmd(d).getDay(); }
 export function sessionFor(d = ymd()) { const g = WEEK[dow(d)].gym; return g ? SESSIONS[g] : null; }
 /* Mobility days: the days without the gym carry M1 or M2 */
 export function mobFor(d = ymd()) { const m = WEEK[dow(d)].mob; return m ? MOBILITY[m] : null; }
-export const sessById = (id) => SESSIONS[id] || MOBILITY[id] || null;
-/* Rough length of a mobility session, to the nearest 5 minutes: reps at 4 s each, holds as written, 10 s to change over */
-export function mobMinutes(s) { let sec = 0; for (const m of s.moves) { const sides = m.per ? 2 : 1, one = m.hold ? m.hold : (parseInt(m.reps, 10) || 8) * 4; sec += m.sets * sides * (one + 10) + 20; } return Math.max(5, Math.round(sec / 300) * 5); }
+/* Saturday: the back routine on its own */
+export function backFor(d = ymd()) { return WEEK[dow(d)].rest ? BACK : null; }
+/* Whatever today's training is: the gym session, the mobility session or the back routine */
+export const trainingFor = (d = ymd()) => sessionFor(d) || mobFor(d) || backFor(d);
+export const sessById = (id) => SESSIONS[id] || MOBILITY[id] || (id === BACK.id ? BACK : null);
+
+/* This programme week's adjustments: a heavy or light tennis week, and a back that flared (4/10 or more).
+   They reset when the week turns. */
+export function weekOpts(d = ymd()) {
+  const n = v2Week(d), w = flags.get('v2week');
+  return w && w.n === n ? { n, tennis: w.tennis || null, flare: !!w.flare } : { n, tennis: null, flare: false };
+}
+export function setWeekOpts(patch, d = ymd()) { const w = Object.assign(weekOpts(d), patch); flags.set('v2week', w); return w; }
+/* The session as it runs on a day: the week's sets, pairs, jumps in or out, extra core, the back routine last */
+export function plan(s, d = ymd()) {
+  if (!s) return null;
+  const o = weekOpts(d);
+  return planFor(s, d, { tennis: o.tennis, flare: o.flare, core: !!settings.get().core });
+}
+/* The rest after a set: pairs 60 s (45–60), power 90, the leg press 2 min, otherwise by kind */
+export function restOf(m, e) { return m && m.rest ? m.rest : e && e.kind === 'isolation' ? 60 : e && (e.kind === 'mobility') ? 0 : 90; }
+/* Rough length of a floor session (pass the planned session, back routine included): reps at 3 s each, holds and
+   press-and-release counts as written, 5 s to change over, 15 s to set up each move, the breaks between rounds.
+   To the nearest minute under 20, to the nearest 5 above. */
+export function mobMinutes(s) {
+  let sec = 0;
+  for (const m of s.moves) {
+    const sides = m.per ? 2 : 1, reps = parseInt(m.reps, 10) || 8;
+    const one = m.hold ? m.hold : m.pulse ? reps * (m.pulse[0] + m.pulse[1]) : reps * 3;
+    sec += m.sets * sides * (one + 5) + 15 + (m.brk ? m.brk * (m.sets - 1) : 0);
+  }
+  const min = sec / 60;
+  return min < 20 ? Math.max(1, Math.round(min)) : Math.round(min / 5) * 5;
+}
 export function nextSession(d = ymd()) {
   for (let i = 0; i < 8; i++) { const day = addDays(d, i), s = sessionFor(day); if (s) return { s, day, in: i }; }
   return null;
