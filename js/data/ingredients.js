@@ -1042,5 +1042,158 @@ export const INGREDIENTS = [
     "what": "Sumac: a deep red, lemony spice powder sprinkled over eggs and salads.",
     "find": "sumac",
     "ar": "سماق: بهار أحمر داكن بطعم الليمون، يُرشّ على البيض والسلطات."
+  },
+  {
+    "slug": "fresh-ginger",
+    "items": [
+      "ginger"
+    ],
+    "file": "art/ing/fresh-ginger.webp",
+    "kind": "fresh",
+    "product": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Ginger_Root.jpg",
+    "author": "Sanjay Acharya",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "uae": false,
+    "what": "Fresh ginger: the knobbly root with thin beige skin. Peel it with the edge of a spoon, then grate it finely.",
+    "find": "fresh ginger",
+    "ar": "زنجبيل طازج: الجذر المتعقّد ذو القشرة البيج الرقيقة. يُقشَّر بحافة ملعقة ثم يُبشر ناعمًا."
+  },
+  {
+    "slug": "garam-masala",
+    "items": [
+      "garam masala"
+    ],
+    "file": "art/ing/garam-masala.webp",
+    "kind": "product",
+    "product": "Saras Garam Masala",
+    "source": "https://world.openfoodfacts.org/product/3948779900251",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": true,
+    "what": "Garam masala: a ground Indian blend of warm spices such as cardamom, cinnamon, clove, cumin and black pepper. Buy the ready-ground powder, any brand.",
+    "find": "garam masala",
+    "ar": "جرام ماسالا: خلطة هندية مطحونة من البهارات الدافئة مثل الهيل والقرفة والقرنفل والكمون والفلفل الأسود. اشترِ المسحوق الجاهز من أي ماركة."
+  },
+  {
+    "slug": "kashmiri-chilli",
+    "items": [
+      "Kashmiri chilli powder"
+    ],
+    "file": "art/ing/kashmiri-chilli.webp",
+    "kind": "product",
+    "product": "Everest Kashmirilal Brilliant Red Chilli Powder",
+    "source": "https://world.openfoodfacts.org/product/8901786411009",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": false,
+    "what": "Kashmiri chilli powder: a mild, deep red chilli powder that colours the sauce without much heat. Paprika works instead.",
+    "find": "kashmiri chilli powder",
+    "ar": "مسحوق الفلفل الكشميري: مسحوق فلفل أحمر داكن خفيف الحرارة يمنح الصلصة لونها دون حرارة تُذكر. تصلح البابريكا بدلًا منه."
+  },
+  {
+    "slug": "butter",
+    "items": [
+      "butter"
+    ],
+    "file": "art/ing/butter.webp",
+    "kind": "product",
+    "product": "Ferma Unsalted Butter",
+    "source": "https://world.openfoodfacts.org/product/4820217240114",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": true,
+    "what": "Butter: unsalted butter in a block, from the dairy fridge. Salted works too if you add less salt.",
+    "find": "unsalted butter",
+    "ar": "زبدة: زبدة غير مملّحة على شكل قالب، من ثلاجة الألبان. تصلح المملّحة أيضًا مع تقليل الملح."
+  },
+  {
+    "slug": "tomato-paste",
+    "items": [
+      "tomato paste"
+    ],
+    "file": "art/ing/tomato-paste.webp",
+    "kind": "product",
+    "product": "Safa Tomato Paste",
+    "source": "https://world.openfoodfacts.org/product/6290050503918",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": true,
+    "what": "Tomato paste: thick, concentrated tomato in a small carton, tin or jar. Not passata, which is thin.",
+    "find": "tomato paste",
+    "ar": "معجون طماطم: طماطم مركّزة كثيفة في علبة كرتون صغيرة أو علبة معدنية أو برطمان. ليس الباساتا، فهي سائلة."
+  },
+  {
+    "slug": "tomato-passata",
+    "items": [
+      "tomato passata"
+    ],
+    "file": "art/ing/tomato-passata.webp",
+    "kind": "product",
+    "product": "Mutti Passata",
+    "source": "https://world.openfoodfacts.org/product/80042563",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": false,
+    "what": "Tomato passata: smooth, sieved raw tomatoes, thinner than paste, sold in bottles or cartons. Pick a plain one, without herbs or garlic.",
+    "find": "passata",
+    "ar": "باساتا الطماطم: طماطم نيئة مصفّاة ناعمة، أخفّ من المعجون، تُباع في زجاجات أو علب كرتون. اختر النوع العادي دون أعشاب أو ثوم."
+  },
+  {
+    "slug": "light-cooking-cream",
+    "items": [
+      "light cooking cream"
+    ],
+    "file": "art/ing/light-cooking-cream.webp",
+    "kind": "product",
+    "product": "Puck Light Cooking Cream",
+    "source": "https://world.openfoodfacts.org/product/5711953040665",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": true,
+    "what": "Light cooking cream: cream with about 15 % fat that does not split when heated, sold in cartons. Not whipping cream.",
+    "find": "light cooking cream",
+    "ar": "كريمة طبخ خفيفة: كريمة فيها نحو 15 % دسم لا تنفصل عند التسخين، تُباع في علب كرتون. ليست كريمة الخفق."
+  },
+  {
+    "slug": "kasuri-methi",
+    "items": [
+      "kasuri methi"
+    ],
+    "file": "art/ing/kasuri-methi.webp",
+    "kind": "fresh",
+    "product": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Kasoori_Methi.jpg",
+    "author": "Subrata Chakraborty",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "uae": false,
+    "what": "Kasuri methi: dried fenugreek leaves, sold in small boxes or bags in the spice aisle. Crush them between your palms over the pot at the end.",
+    "find": "kasuri methi",
+    "ar": "كسوري ميثي: أوراق الحلبة المجفّفة، تُباع في علب أو أكياس صغيرة في قسم البهارات. تُفرك بين الكفّين فوق القدر في النهاية."
+  },
+  {
+    "slug": "fat-free-greek-yogurt",
+    "items": [
+      "fat-free Greek yogurt"
+    ],
+    "file": "art/ing/fat-free-greek-yogurt.webp",
+    "kind": "product",
+    "product": "Fage Total 0% Greek Strained Yoghurt",
+    "source": "https://world.openfoodfacts.org/product/5201054017814",
+    "author": "Open Food Facts contributors",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "uae": true,
+    "what": "Fat-free Greek yogurt: thick strained yogurt with 0 % fat and plenty of protein. Use the 0 % kind here, not the 2 %.",
+    "find": "fat free greek yoghurt",
+    "ar": "زبادي يوناني خالٍ من الدسم: زبادي مصفّى كثيف بنسبة دسم 0 % وغني بالبروتين. استخدم هنا النوع 0 %، لا 2 %."
   }
 ];

@@ -1,4 +1,5 @@
-// The 16 starter meals from training-brief.html (06 Eating), in the brief's order.
+// The 16 starter meals from training-brief.html (06 Eating), in the brief's order, then
+// the meals added since (the high-protein butter chicken, 8 Dec 2026).
 // p and k are the brief's own figures. c and f are estimates (est: true): each meal
 // was costed from its listed grams, then carbs and fat were scaled together so that
 // 4p + 4c + 9f sits within 3 % of k. See MEAL_NOTES for every assumption.
@@ -402,6 +403,48 @@ export const MEALS = [
     tip: 'Desk food. It keeps at the office and takes the 16:00 decision away from you entirely.',
     batch: null,
     mins: null
+  },
+  {
+    id: 'butter-chicken-rice',
+    name: 'High-protein butter chicken',
+    cat: 'lunch',
+    p: 53, k: 590,
+    c: 67, f: 12, est: true,
+    ing: [
+      { q: 175, u: 'g', item: 'chicken breast', prep: 'bite-size', aisle: 'meat' },
+      { q: 38, u: 'g', item: 'fat-free Greek yogurt', for: 'marinade', aisle: 'dairy' },
+      { q: 6, u: 'g', item: 'garlic', prep: 'grated', for: 'marinade', aisle: 'produce' },
+      { q: 4, u: 'g', item: 'ginger', prep: 'grated', for: 'marinade', aisle: 'produce' },
+      { q: 4, u: 'ml', item: 'lemon juice', for: 'marinade', aisle: 'produce' },
+      { q: 1, u: 'g', item: 'garam masala', for: 'marinade', aisle: 'spices' },
+      { q: 0.5, u: 'g', item: 'Kashmiri chilli powder', for: 'marinade', aisle: 'spices' },
+      { q: 4, u: 'g', item: 'butter', for: 'sauce', aisle: 'dairy' },
+      { q: 38, u: 'g', item: 'onion', prep: 'chopped', for: 'sauce', aisle: 'produce' },
+      { q: 8, u: 'g', item: 'tomato paste', for: 'sauce', aisle: 'pantry' },
+      { q: 0.5, u: 'g', item: 'cumin', for: 'sauce', aisle: 'spices' },
+      { q: 0.5, u: 'g', item: 'garam masala', for: 'sauce', aisle: 'spices' },
+      { q: 100, u: 'g', item: 'tomato passata', for: 'sauce', aisle: 'pantry' },
+      { q: 25, u: 'ml', item: 'water', for: 'sauce', aisle: 'pantry', shop: false },
+      { q: 2.5, u: 'g', item: 'honey', for: 'sauce', aisle: 'pantry' },
+      { q: 25, u: 'ml', item: 'light cooking cream', for: 'sauce', aisle: 'dairy' },
+      { q: 0.75, u: 'g', item: 'kasuri methi', for: 'sauce', aisle: 'spices' },
+      { q: 180, u: 'g', item: 'basmati', prep: 'cooked', aisle: 'pantry' },
+      { q: 2.5, u: 'g', item: 'coriander', aisle: 'produce' }
+    ],
+    steps: [
+      'Mix the chicken with the yogurt, garlic, ginger, lemon juice, garam masala, chilli powder and salt. Cover and marinate in the fridge for at least 30 minutes, or overnight.',
+      'Rinse the basmati until the water runs clear and cook it.',
+      'Heat a large non-stick pan on high. Sear the chicken in one layer, shaking off excess marinade, 2 to 3 minutes per side until charred in spots. It does not need to be cooked through. Take it out.',
+      'Lower the heat to medium. Melt the butter in the same pan and cook the onion until soft and golden, about 7 minutes.',
+      'Add the tomato paste, cumin and garam masala. Stir for 1 minute until it darkens.',
+      'Add the passata, water, honey and any marinade left in the bowl. Simmer 10 minutes until slightly thick.',
+      'Return the chicken and its juices. Simmer 6 to 8 minutes until cooked through (74 °C in the thickest piece).',
+      'Turn off the heat. Stir in the cream, then crush the kasuri methi between your palms over the pan and stir it in. Taste for salt.',
+      'Serve over the rice with the coriander on top.'
+    ],
+    tip: 'Cook 2 portions: eat one now and reheat the other for dinner.',
+    batch: { q: 700, u: 'g', item: 'chicken breast', text: 'Cook the full batch of four with 700 g of chicken breast. The curry keeps 4 days in the fridge. Cook the rice fresh, or keep cooked rice 1 day in the fridge and reheat it once, until steaming hot.' },
+    mins: 45
   }
 ];
 
@@ -420,5 +463,6 @@ export const MEAL_NOTES = [
   'The ingredient check puts protein more than 5 g away from the brief for three meals: tuna & white bean salad nearer 52 g and protein oats nearer 45 g, so the brief is cautious there, and chicken shawarma bowl nearer 43 g if the 180 g of thigh is weighed raw. The brief\'s figures are kept.',
   'The cooking steps were split from the brief\'s short notes and need your check before you rely on them. The brief gives little or no method for the Greek yogurt power bowl, tuna & white bean salad, lightened chicken machboos, harra prawns + bulgur, cottage cheese + dates, eggs & labneh and smoked turkey roll-ups, so their steps follow the ingredient list only.',
   'Where the brief does not say what the olive oil or ghee is for, the steps put it where the dish implies, for example roasting the veg with the salmon, softening the onion for the machboos and dressing the salad with the steak. Check those too.',
-  'Sumac is in the brief\'s method for eggs & labneh toast but not in its ingredient list, so it appears in the steps only. Add it as an ingredient if you want it on the shopping list.'
+  'Sumac is in the brief\'s method for eggs & labneh toast but not in its ingredient list, so it appears in the steps only. Add it as an ingredient if you want it on the shopping list.',
+  'High-protein butter chicken: all four figures are estimates for one portion of a batch of four (53 g protein, 590 kcal, 67 g carbs, 12 g fat). The yogurt is 0 % fat Greek yogurt, the cream is 15 % light cooking cream, the chicken is weighed raw and the rice is 60 g dry basmati, about 180 g cooked. Without the rice a portion is about 380 kcal and 48 g of protein. Kashmiri chilli powder or paprika both work. Salt is not costed. Garlic is about 1 clove (6 g) a portion and the small spices are weighed per portion from the batch\'s teaspoons.'
 ];

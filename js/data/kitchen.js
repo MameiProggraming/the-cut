@@ -185,6 +185,60 @@ export const KITCHEN = {
     ]
   },
 
+  'butter-chicken-rice': {
+    name: { en: "High-protein butter chicken", id: "Butter chicken tinggi protein" },
+    serves: 1,
+    time: 45,
+    wait: { en: "Plus at least 30 minutes marinating, or overnight", id: "Ditambah marinasi minimal 30 menit, atau semalaman" },
+    ing: [
+      { item: 'chicken breast', q: 175, u: 'g', en: "Chicken breast, skinless, raw", id: "Dada ayam tanpa kulit, mentah" },
+      { item: 'fat-free Greek yogurt', q: 38, u: 'g', en: "Greek yogurt, plain, 0 % fat, for the marinade", id: "Greek yogurt (yogurt kental), tawar, lemak 0 %, untuk bumbu marinasi" },
+      { item: 'garlic', q: 1, u: '', en: "Garlic clove (about 6 g), grated, for the marinade", id: "Siung bawang putih (sekitar 6 g), diparut, untuk bumbu marinasi" },
+      { item: 'ginger', q: 4, u: 'g', en: "Fresh ginger, peeled and grated (about 1 teaspoon), for the marinade", id: "Jahe segar, dikupas lalu diparut (sekitar 1 sendok teh), untuk bumbu marinasi" },
+      { item: 'lemon juice', q: 4, u: 'ml', en: "Lemon juice (just under 1 teaspoon), for the marinade", id: "Air lemon (sedikit kurang dari 1 sendok teh), untuk bumbu marinasi" },
+      { item: 'garam masala', q: 1, u: 'g', en: "Garam masala (about ½ teaspoon), for the marinade", id: "Garam masala (campuran rempah India, bukan garam), sekitar ½ sendok teh, untuk bumbu marinasi" },
+      { item: 'Kashmiri chilli powder', q: 0.5, u: 'g', en: "Kashmiri chilli powder or paprika (about ¼ teaspoon), for the marinade", id: "Bubuk cabai Kashmir atau bubuk paprika (sekitar ¼ sendok teh), untuk bumbu marinasi" },
+      { item: 'butter', q: 4, u: 'g', en: "Butter, for the sauce", id: "Mentega, untuk saus" },
+      { item: 'onion', q: 38, u: 'g', en: "Onion, finely chopped, for the sauce", id: "Bawang bombay, cincang halus, untuk saus" },
+      { item: 'tomato paste', q: 8, u: 'g', en: "Tomato paste (about 1½ teaspoons), for the sauce", id: "Pasta tomat / tomato paste (sekitar 1½ sendok teh), untuk saus" },
+      { item: 'cumin', q: 0.5, u: 'g', en: "Ground cumin (about ¼ teaspoon), for the sauce", id: "Jinten bubuk (sekitar ¼ sendok teh), untuk saus" },
+      { item: 'garam masala', q: 0.5, u: 'g', en: "Garam masala (about ¼ teaspoon), for the sauce", id: "Garam masala (sekitar ¼ sendok teh), untuk saus" },
+      { item: 'tomato passata', q: 100, u: 'g', en: "Tomato passata (smooth sieved tomatoes, no seasoning), for the sauce", id: "Tomat passata (tomat saring halus tanpa bumbu), untuk saus" },
+      { item: 'water', q: 25, u: 'ml', en: "Water, for the sauce", id: "Air, untuk saus" },
+      { item: 'honey', q: 2.5, u: 'g', en: "Honey (about ⅓ teaspoon), for the sauce", id: "Madu (sekitar ⅓ sendok teh), untuk saus" },
+      { item: 'light cooking cream', q: 25, u: 'ml', en: "Light cooking cream, 15 % fat, for the sauce", id: "Krim masak rendah lemak (light cooking cream), lemak 15 %, untuk saus" },
+      { item: 'kasuri methi', q: 0.75, u: 'g', en: "Kasuri methi, dried fenugreek leaves (about ¾ teaspoon), for the sauce", id: "Kasuri methi, daun kelabat (fenugreek) kering (sekitar ¾ sendok teh), untuk saus" },
+      { item: 'basmati', q: 60, u: 'g', en: "Basmati rice, dry (makes about 180 g cooked)", id: "Beras basmati, mentah (jadi sekitar 180 g nasi)" },
+      { item: 'coriander', q: 2.5, u: 'g', en: "Fresh coriander, leaves only (a few sprigs)", id: "Daun ketumbar segar, daunnya saja (beberapa tangkai)" },
+      { item: 'water', q: 145, u: 'ml', extra: true, en: "Water, for the rice", id: "Air, untuk memasak nasi" },
+      SALT
+    ],
+    steps: [
+      { en: "Cut 175 g of chicken breast into bite-size pieces, about 3 cm.", id: "Potong 175 g dada ayam seukuran sekali suap, sekitar 3 cm." },
+      { en: "Put a bowl on the scale and weigh in 38 g of Greek yogurt. Add the grated garlic, 4 g of grated ginger, 4 ml of lemon juice, 1 g of garam masala, 0.5 g of chilli powder and a pinch of salt, and mix.", id: "Taruh mangkuk di atas timbangan, lalu timbang 38 g Greek yogurt. Tambahkan bawang putih parut, 4 g jahe parut, 4 ml air lemon, 1 g garam masala, 0,5 g bubuk cabai, dan sejumput garam, lalu aduk." },
+      { en: "Add the chicken and turn it until it is fully coated. Cover the bowl and keep it in the fridge for at least 30 minutes, or overnight.", id: "Masukkan ayam dan bolak-balik sampai seluruhnya terlumuri bumbu. Tutup mangkuk dan simpan di kulkas minimal 30 menit, atau semalaman." },
+      { en: "Rinse 60 g of basmati in cold water until the water runs clear, then drain it.", id: "Cuci 60 g beras basmati dengan air dingin sampai airnya bening, lalu tiriskan." },
+      { en: "Put the rice in a small pot with 145 ml of water and a pinch of salt and bring it to the boil on high heat.", id: "Masukkan beras ke panci kecil bersama 145 ml air dan sejumput garam, lalu didihkan dengan api besar." },
+      { en: "Put the lid on, turn to the lowest heat and cook for 12 minutes. Turn off the heat and leave the lid on for 5 minutes, then fluff the rice with a fork.", id: "Tutup panci, kecilkan api sekecil-kecilnya, lalu masak 12 menit. Matikan api dan biarkan tertutup 5 menit, lalu urai nasi dengan garpu." },
+      { en: "While the rice cooks, heat a large non-stick pan on high heat. No oil is needed.", id: "Sambil menunggu nasi, panaskan wajan antilengket yang besar dengan api besar. Tidak perlu minyak." },
+      { en: "Lift the chicken out of the marinade and shake off the extra. Keep the bowl with the leftover marinade for the sauce.", id: "Angkat ayam dari bumbu marinasi dan kibaskan sisa bumbunya. Simpan mangkuk berisi sisa bumbu untuk saus." },
+      { en: "Lay the chicken in the pan in one layer and sear for 2 to 3 minutes on each side, until charred in spots. It does not need to be cooked through yet. Take it out onto a plate.", id: "Susun ayam di wajan dalam satu lapis, lalu panggang 2 sampai 3 menit per sisi sampai ada bagian yang kecokelatan gosong. Belum perlu matang sampai dalam. Angkat ke piring." },
+      { en: "Lower the heat to medium. Weigh 4 g of butter, melt it in the same pan and cook 38 g of onion for about 7 minutes, stirring, until soft and golden.", id: "Kecilkan api ke sedang. Timbang 4 g mentega, lelehkan di wajan yang sama, lalu tumis 38 g bawang bombay sekitar 7 menit sambil diaduk sampai layu dan keemasan." },
+      { en: "Add 8 g of tomato paste, 0.5 g of cumin and 0.5 g of garam masala. Stir for 1 minute, until it turns darker.", id: "Masukkan 8 g pasta tomat, 0,5 g jinten bubuk, dan 0,5 g garam masala. Aduk 1 menit sampai warnanya lebih gelap." },
+      { en: "Add 100 g of passata, 25 ml of water, 2.5 g of honey and the marinade left in the bowl. Simmer for 10 minutes, until slightly thick.", id: "Masukkan 100 g passata, 25 ml air, 2,5 g madu, dan sisa bumbu marinasi di mangkuk. Masak dengan api kecil 10 menit sampai sedikit mengental." },
+      { en: "Put the chicken and its juices back in. Simmer for 6 to 8 minutes, until cooked through: no pink inside, 74 °C in the thickest piece if you have a thermometer.", id: "Masukkan lagi ayam beserta airnya. Masak dengan api kecil 6 sampai 8 menit sampai matang sampai dalam: tidak ada warna merah muda di dalam, 74 °C di potongan paling tebal kalau ada termometer." },
+      { en: "Turn off the heat. Stir in 25 ml of cream, then crush 0.75 g of kasuri methi between your palms over the pan and stir it in. Taste, and add salt only if it needs it.", id: "Matikan api. Aduk masuk 25 ml krim, lalu remas 0,75 g kasuri methi di antara kedua telapak tangan di atas wajan dan aduk. Cicipi, dan tambahkan garam hanya kalau perlu." },
+      { en: "Serve over all of the rice (about 180 g) with the coriander leaves on top.", id: "Sajikan di atas semua nasi (sekitar 180 g) dengan daun ketumbar di atasnya." }
+    ],
+    notes: [
+      { en: "Garam masala is an Indian spice mix, not salt. The only salt is a pinch in the marinade, a pinch in the rice and a taste at the end.", id: "Garam masala adalah campuran rempah India, bukan garam. Garamnya hanya sejumput di bumbu marinasi, sejumput di nasi, dan dicicipi di akhir." },
+      { en: "Stir in the cream only after the heat is off, so it does not split.", id: "Masukkan krim hanya setelah api dimatikan, supaya krimnya tidak pecah." },
+      { en: "Use all of the rice from 60 g dry. The calories are in the dry rice, so the cooked weight can be a little more or less than 180 g.", id: "Pakai semua nasi dari 60 g beras. Kalorinya ada di beras mentahnya, jadi berat nasi matang boleh sedikit lebih atau kurang dari 180 g." },
+      { en: "Raw chicken: wash your hands, the board and the knife with soap after touching it.", id: "Ayam mentah: cuci tangan, talenan, dan pisau dengan sabun setelah menyentuhnya." },
+      { en: "To cook 4 portions at once, see Batch for the week (700 g of chicken).", id: "Untuk memasak 4 porsi sekaligus, lihat Masak untuk seminggu (700 g ayam)." }
+    ]
+  },
+
   'beef-kofta-plate': {
     name: { en: "Beef kofta plate", id: "Kofta daging sapi dengan roti dan salad" },
     serves: 1,
@@ -605,6 +659,60 @@ export const KITCHEN_BATCH = {
     ]
   },
 
+  'butter-chicken-rice': {
+    item: 'chicken breast', q: 700, u: 'g',
+    portions: 4,
+    fridgeDays: 4,
+    when: { en: "Any day: one portion now, three for the next days", id: "Hari apa saja: satu porsi langsung dimakan, tiga untuk hari-hari berikutnya" },
+    ing: [
+      { item: 'chicken breast', q: 700, u: 'g', en: "Chicken breast, skinless, raw", id: "Dada ayam tanpa kulit, mentah" },
+      { item: 'fat-free Greek yogurt', q: 150, u: 'g', en: "Greek yogurt, plain, 0 % fat, for the marinade", id: "Greek yogurt (yogurt kental), tawar, lemak 0 %, untuk bumbu marinasi" },
+      { item: 'garlic', q: 5, u: '', en: "Garlic cloves (about 25 g), grated, for the marinade", id: "Siung bawang putih (sekitar 25 g), diparut, untuk bumbu marinasi" },
+      { item: 'ginger', q: 15, u: 'g', en: "Fresh ginger, peeled and grated (about 1 tablespoon), for the marinade", id: "Jahe segar, dikupas lalu diparut (sekitar 1 sendok makan), untuk bumbu marinasi" },
+      { item: 'lemon juice', q: 15, u: 'ml', en: "Lemon juice (1 tablespoon, about half a lemon), for the marinade", id: "Air lemon (1 sendok makan, kira-kira dari setengah buah lemon), untuk bumbu marinasi" },
+      { item: 'garam masala', q: 4, u: 'g', en: "Garam masala (about 2 teaspoons), for the marinade", id: "Garam masala (campuran rempah India, bukan garam), sekitar 2 sendok teh, untuk bumbu marinasi" },
+      { item: 'Kashmiri chilli powder', q: 2, u: 'g', en: "Kashmiri chilli powder or paprika (about 1 teaspoon), for the marinade", id: "Bubuk cabai Kashmir atau bubuk paprika (sekitar 1 sendok teh), untuk bumbu marinasi" },
+      { item: 'butter', q: 15, u: 'g', en: "Butter, for the sauce", id: "Mentega, untuk saus" },
+      { item: 'onion', q: 150, u: 'g', en: "Onion, finely chopped, for the sauce", id: "Bawang bombay, cincang halus, untuk saus" },
+      { item: 'tomato paste', q: 30, u: 'g', en: "Tomato paste (about 2 tablespoons), for the sauce", id: "Pasta tomat / tomato paste (sekitar 2 sendok makan), untuk saus" },
+      { item: 'cumin', q: 2, u: 'g', en: "Ground cumin (about 1 teaspoon), for the sauce", id: "Jinten bubuk (sekitar 1 sendok teh), untuk saus" },
+      { item: 'garam masala', q: 2, u: 'g', en: "Garam masala (about 1 teaspoon), for the sauce", id: "Garam masala (sekitar 1 sendok teh), untuk saus" },
+      { item: 'tomato passata', q: 400, u: 'g', en: "Tomato passata (smooth sieved tomatoes, no seasoning), for the sauce", id: "Tomat passata (tomat saring halus tanpa bumbu), untuk saus" },
+      { item: 'water', q: 100, u: 'ml', en: "Water, for the sauce", id: "Air, untuk saus" },
+      { item: 'honey', q: 10, u: 'g', en: "Honey (about 1½ teaspoons), for the sauce", id: "Madu (sekitar 1½ sendok teh), untuk saus" },
+      { item: 'light cooking cream', q: 100, u: 'ml', en: "Light cooking cream, 15 % fat, for the sauce", id: "Krim masak rendah lemak (light cooking cream), lemak 15 %, untuk saus" },
+      { item: 'kasuri methi', q: 3, u: 'g', en: "Kasuri methi, dried fenugreek leaves (about 1 tablespoon), for the sauce", id: "Kasuri methi, daun kelabat (fenugreek) kering (sekitar 1 sendok makan), untuk saus" },
+      { item: 'coriander', q: 10, u: 'g', en: "Fresh coriander, leaves only, to serve", id: "Daun ketumbar segar, daunnya saja, untuk taburan" },
+      { item: 'basmati', q: 240, u: 'g', en: "Basmati rice, dry: 60 g a portion, cooked fresh each day (about 180 g cooked)", id: "Beras basmati, mentah: 60 g per porsi, dimasak baru setiap hari (sekitar 180 g nasi)" },
+      { item: 'water', q: 580, u: 'ml', extra: true, en: "Water, for the rice (145 ml a portion)", id: "Air, untuk memasak nasi (145 ml per porsi)" },
+      SALT
+    ],
+    steps: [
+      { en: "Cut 700 g of chicken breast into bite-size pieces, about 3 cm.", id: "Potong 700 g dada ayam seukuran sekali suap, sekitar 3 cm." },
+      { en: "In a large bowl, mix 150 g of Greek yogurt, the 5 grated garlic cloves, 15 g of grated ginger, 15 ml of lemon juice, 4 g of garam masala, 2 g of chilli powder and about 1 teaspoon of salt.", id: "Di dalam mangkuk besar, campur 150 g Greek yogurt, 5 siung bawang putih parut, 15 g jahe parut, 15 ml air lemon, 4 g garam masala, 2 g bubuk cabai, dan sekitar 1 sendok teh garam." },
+      { en: "Add the chicken and turn it until it is fully coated. Cover the bowl and keep it in the fridge for at least 30 minutes, or overnight.", id: "Masukkan ayam dan bolak-balik sampai seluruhnya terlumuri bumbu. Tutup mangkuk dan simpan di kulkas minimal 30 menit, atau semalaman." },
+      { en: "Cook today's rice: 60 g of basmati, rinsed until the water runs clear, with 145 ml of water and a pinch of salt. Boil, then lid on, lowest heat, 12 minutes, then 5 minutes off the heat with the lid on.", id: "Masak nasi untuk hari ini: 60 g beras basmati, dicuci sampai airnya bening, dengan 145 ml air dan sejumput garam. Didihkan, lalu tutup panci, api sekecil-kecilnya 12 menit, lalu 5 menit dengan api mati dan panci tetap tertutup." },
+      { en: "Heat a large non-stick pan on high heat. No oil is needed.", id: "Panaskan wajan antilengket yang besar dengan api besar. Tidak perlu minyak." },
+      { en: "Lift the chicken out of the marinade and shake off the extra. Keep the bowl with the leftover marinade for the sauce.", id: "Angkat ayam dari bumbu marinasi dan kibaskan sisa bumbunya. Simpan mangkuk berisi sisa bumbu untuk saus." },
+      { en: "Sear the chicken in 2 or 3 rounds, in one layer each time, 2 to 3 minutes on each side, until charred in spots. It does not need to be cooked through yet. Move each round to a plate.", id: "Panggang ayam dalam 2 atau 3 kali, setiap kali satu lapis saja, 2 sampai 3 menit per sisi sampai ada bagian yang kecokelatan gosong. Belum perlu matang sampai dalam. Pindahkan setiap kali selesai ke piring." },
+      { en: "Lower the heat to medium. Melt 15 g of butter in the same pan and cook 150 g of onion for about 7 minutes, stirring, until soft and golden.", id: "Kecilkan api ke sedang. Lelehkan 15 g mentega di wajan yang sama, lalu tumis 150 g bawang bombay sekitar 7 menit sambil diaduk sampai layu dan keemasan." },
+      { en: "Add 30 g of tomato paste, 2 g of cumin and 2 g of garam masala. Stir for 1 minute, until it turns darker.", id: "Masukkan 30 g pasta tomat, 2 g jinten bubuk, dan 2 g garam masala. Aduk 1 menit sampai warnanya lebih gelap." },
+      { en: "Add 400 g of passata, 100 ml of water, 10 g of honey and all of the marinade left in the bowl. Simmer for 10 minutes, until slightly thick.", id: "Masukkan 400 g passata, 100 ml air, 10 g madu, dan semua sisa bumbu marinasi di mangkuk. Masak dengan api kecil 10 menit sampai sedikit mengental." },
+      { en: "Put all of the chicken and its juices back in. Simmer for 6 to 8 minutes, until cooked through: no pink inside, 74 °C in the thickest piece if you have a thermometer.", id: "Masukkan lagi semua ayam beserta airnya. Masak dengan api kecil 6 sampai 8 menit sampai matang sampai dalam: tidak ada warna merah muda di dalam, 74 °C di potongan paling tebal kalau ada termometer." },
+      { en: "Turn off the heat. Stir in 100 ml of cream, then crush 3 g of kasuri methi between your palms over the pan and stir it in. Taste, and add salt only if it needs it.", id: "Matikan api. Aduk masuk 100 ml krim, lalu remas 3 g kasuri methi di antara kedua telapak tangan di atas wajan dan aduk. Cicipi, dan tambahkan garam hanya kalau perlu." },
+      { en: "Weigh all of the curry and divide that weight by 4. Serve one portion now over today's rice, with coriander leaves on top.", id: "Timbang semua kari, lalu bagi beratnya dengan 4. Sajikan satu porsi sekarang di atas nasi hari ini, dengan daun ketumbar di atasnya." },
+      { en: "Put each of the other 3 portions in its own airtight box. Let them cool, uncovered, for no more than 1 hour, then close them and put them in the fridge. Write the date on each box.", id: "Masukkan 3 porsi lainnya ke wadah kedap udara masing-masing. Biarkan dingin tanpa tutup, tidak lebih dari 1 jam, lalu tutup dan simpan di kulkas. Tulis tanggalnya di setiap wadah." },
+      { en: "To serve a stored portion: heat it in a covered bowl in the microwave for 2 to 3 minutes, stirring halfway, until steaming hot all the way through. Cook 60 g of rice fresh that day and add the coriander after heating.", id: "Saat menyajikan porsi yang disimpan: panaskan dalam mangkuk tertutup di microwave 2 sampai 3 menit, diaduk di tengah waktu, sampai panas mengepul sampai ke dalam. Masak 60 g nasi baru hari itu dan taburi daun ketumbar setelah dipanaskan." }
+    ],
+    notes: [
+      { en: "700 g of raw chicken makes 4 portions of 175 g raw each. Divide the finished curry by weight, not by eye.", id: "700 g ayam mentah menjadi 4 porsi, masing-masing 175 g mentah. Bagi kari yang sudah jadi dengan menimbang, bukan dikira-kira." },
+      { en: "The curry keeps 4 days in the fridge. Reheat each portion only once.", id: "Kari tahan 4 hari di kulkas. Panaskan setiap porsi hanya sekali." },
+      { en: "Cook the rice fresh each day. If rice is cooked ahead, cool it within 1 hour, keep it in the fridge, use it within 1 day and reheat it only once, until steaming hot.", id: "Masak nasi baru setiap hari. Kalau nasi dimasak lebih dulu, dinginkan dalam 1 jam, simpan di kulkas, pakai dalam 1 hari, dan panaskan hanya sekali sampai panas mengepul." },
+      { en: "Garam masala is an Indian spice mix, not salt. The only salt is about 1 teaspoon in the marinade, a pinch in the rice and a taste at the end.", id: "Garam masala adalah campuran rempah India, bukan garam. Garamnya hanya sekitar 1 sendok teh di bumbu marinasi, sejumput di nasi, dan dicicipi di akhir." },
+      { en: "Raw chicken: wash your hands, the board, the bowl and the knife with soap afterwards.", id: "Ayam mentah: cuci tangan, talenan, mangkuk, dan pisau dengan sabun setelahnya." }
+    ]
+  },
+
   'beef-kofta-plate': {
     item: 'lean beef mince', q: 800, u: 'g',
     portions: 4,
@@ -773,5 +881,6 @@ export const KITCHEN_CHECKS = [
   "Cottage cheese + dates: dates are medium, about 12 g each. If they are large Medjool, the cook weighs 24 g in total instead of counting 2.",
   "Times are honest estimates for a cook who weighs everything, so a few differ from the brief: harra prawns 20 minutes against the brief's 12 (the bulgur alone needs 15), and tuna & white bean salad 10 against 5.",
   "Most methods are standard home methods because the brief gives only a line or none: the grain cooking, grill times for the shawarma and kofta, the machboos, the prawns, the steak, the sweet potato, the green beans, the soft scramble, the boiled eggs and the roll-ups. The brief's own methods are kept where it gives one (salmon 4 + 1 minutes, shawarma marinated overnight and grilled hard, kofta with grated onion on skewers, smoker for the chicken, protein powder off the heat, shakshuka 10 + 5 minutes, steak rested 5 minutes).",
+  "High-protein butter chicken: one portion is the batch of four divided by 4 and rounded (yogurt 38 g, onion 38 g, ginger 4 g, lemon juice 4 ml, tomato paste 8 g, butter 4 g, garlic 1 clove against 5 for the batch). The small spices are weighed per portion from the batch's teaspoons, taking 1 teaspoon of a ground spice as about 2 g and 1 tablespoon of kasuri methi as about 3 g. Rice is 60 g dry with 145 ml of water (the 50 g and 120 ml rule, scaled). The leftover marinade goes into the sauce and simmers for at least 16 minutes, so it is safe. The batch keeps the curry 4 days in the fridge and the rice is cooked fresh each day. Chicken is cooked to 74 °C as the recipe says (the other recipes say 75 °C). The Indonesian says that garam masala is not salt, because garam means salt.",
   "The Indonesian was written without a native speaker's check. Have the cooks read one recipe back to you before relying on all of them. Numbers in the Indonesian use a decimal comma (1,5 %) and times use a full stop (pukul 17.00)."
 ];

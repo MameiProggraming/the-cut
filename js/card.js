@@ -17,7 +17,11 @@ async function fonts() {
   try { await Promise.all(want.map(f => document.fonts.load(f))); } catch (e) {}
 }
 function wrap(c, text, max) {
-  const words = String(text).split(/\s+/), lines = []; let cur = '';
+  /* A unit never starts a line on its own: "0 %", "74 °C" and "180 g" stay together */
+  const words = String(text).split(/\s+/).reduce((a, w) => {
+    if (a.length && /^(%|°C|g|ml|kg|cm|kcal|kkal)[,.;:)]*$/.test(w) && /[\d½¼¾⅓]$/.test(a[a.length - 1])) a[a.length - 1] += ' ' + w; else a.push(w);
+    return a;
+  }, []), lines = []; let cur = '';
   for (const w of words) { const tryL = cur ? cur + ' ' + w : w; if (c.measureText(tryL).width > max && cur) { lines.push(cur); cur = w; } else cur = tryL; }
   if (cur) lines.push(cur);
   return lines;
@@ -199,7 +203,8 @@ export function kitchenOf(m, lng, part) {
 const RULES = ['scale', 'oil', 'noExtras', 'ask'];
 function amount(i, lng) {
   if (i.q == null) return KL(lng, 'toTaste', lng === 'id' ? 'secukupnya' : 'to taste');
-  return i.u ? frac(i.q) + ' ' + i.u : frac(i.q);
+  const q = lng === 'id' ? frac(i.q).replace('.', ',') : frac(i.q);
+  return i.u ? q + ' ' + i.u : q;
 }
 
 export async function drawKitchen(m, lng, part) {
@@ -233,15 +238,15 @@ export async function drawKitchen(m, lng, part) {
   const yIng = y + 40;
   brk.push(yIng - 24);
   y = yIng + 74;
-  for (const r of rows) { brk.push(y - 22); y += Math.max(TH, 60 + r.lines.length * 46) + 30; }
+  rows.forEach((r, i) => { if (i) brk.push(y - 22); y += Math.max(TH, 60 + r.lines.length * 46) + 30; });
   const yX = y + 6;
   if (xrows.length) { brk.push(yX - 4); y = yX + 56; for (const r of xrows) y += r.lines.length * 44 + 12; y += 10; }
   const ySteps = y + 30;
   brk.push(ySteps - 4);
   y = ySteps + 80;
-  for (const st of steps) { brk.push(y - 6); y += st.length * 52 + 26; }
+  steps.forEach((st, i) => { if (i) brk.push(y - 6); y += st.length * 52 + 26; });
   const yNotes = y + 16;
-  if (notes.length) { brk.push(yNotes - 4); y = yNotes + 74; for (const n of notes) { brk.push(y - 6); y += n.length * 46 + 16; } }
+  if (notes.length) { brk.push(yNotes - 4); y = yNotes + 74; notes.forEach((n, i) => { if (i) brk.push(y - 6); y += n.length * 46 + 16; }); }
   const yRules = y + 30;
   brk.push(yRules - 12);
   y = yRules + 40; for (const r of rules) y += r.length * 42 + 12;

@@ -46,7 +46,8 @@ export async function foodUrl(id) {
 const ART = new Set(['greek-yogurt-power-bowl', 'eggs-labneh-toast', 'chicken-sausage-shakshuka', 'protein-oats',
   'chicken-shawarma-bowl', 'beef-kofta-plate', 'tuna-white-bean-salad', 'smoked-chicken-potato',
   'grilled-salmon-freekeh', 'lightened-chicken-machboos', 'harra-prawns-bulgur', 'steak-sweet-potato',
-  'cottage-cheese-dates', 'ice-blast-shake', 'eggs-labneh', 'smoked-turkey-roll-ups', 'coffee-banana']);
+  'cottage-cheese-dates', 'ice-blast-shake', 'eggs-labneh', 'smoked-turkey-roll-ups', 'coffee-banana',
+  'butter-chicken-rice']);
 export const mealArt = (m, small) => m && (m.starter || m.builtin) && ART.has(m.id) ? 'art/meals/' + (small ? 's/' : '') + m.id + '.webp' : null;
 
 export function plate(m, big) {

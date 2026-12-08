@@ -540,6 +540,7 @@
 [dir=rtl] .ci b,[dir=rtl] .gl b{text-align:left}
 [dir=rtl] .cast{padding:0 var(--m) 0 calc(var(--w)*12)}
 [dir=rtl] .scenes{padding:0 calc(var(--w)*14) 0 var(--m)}
+[dir=rtl] .scenes li b{text-align:right}
 [lang=ar] .ttl,[lang=ar] .vttl,[lang=ar] .sh2,[lang=ar] .mttl,[lang=ar] .lttl,[lang=ar] .exhead h2,[lang=ar] .lvhead h2{letter-spacing:0;line-height:1.25}
 [lang=ar] .row .name,[lang=ar] .mtile .nm,[lang=ar] .mvrow .nm{line-height:1.35}
 [lang=ar] .it,[lang=ar] .end b,[lang=ar] #opening .word,[lang=ar] .sl .w2,[lang=ar] .fin .ft{font-style:normal}
