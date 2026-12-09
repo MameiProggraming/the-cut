@@ -126,15 +126,16 @@ export const WEEK = [
   { gym: null, tennis: false, rest: true }
 ];
 
-/* The 8-minute warm-up before every gym session */
+/* The 8-minute warm-up before every gym session. video is a YouTube video ID and its channel (ADD-EXERCISE-VIDEOS.md);
+   the bike and the light sets need none. */
 export const WARMUP = [
   { text: 'Bike or incline walk', dose: '3 min' },
-  { text: 'Lunge with a twist', dose: '4 per side' },
-  { text: 'Band side walk', dose: '10 per side' },
-  { text: 'Leg swings', dose: '10 per side' },
-  { text: 'Band pull-apart', dose: '15' },
-  { text: 'Band external rotation', dose: '10 per arm' },
-  { text: 'Split-step and 2 side shuffles', dose: '5' },
+  { text: 'Lunge with a twist', dose: '4 per side', video: { id: 'RQuVfnQA9eU', by: 'intosport' } },
+  { text: 'Band side walk', dose: '10 per side', video: { id: 'A12uKYg-Kuo', by: 'Horton Barbell' } },
+  { text: 'Leg swings', dose: '10 per side', video: { id: 'D17eUtUt0zQ', by: 'MyPhysioRehab' } },
+  { text: 'Band pull-apart', dose: '15', video: { id: 'pASXdGKh-nc', by: 'OPEX Fitness' } },
+  { text: 'Band external rotation', dose: '10 per arm', video: { id: 'ybNV36DoRfY', by: 'Rehab My Patient' } },
+  { text: 'Split-step and 2 side shuffles', dose: '5', video: { id: '3F5td3J6yEA', by: 'NBTennisAcademy' } },
   { text: 'Light sets of the first lift', dose: '1–2' }
 ];
 

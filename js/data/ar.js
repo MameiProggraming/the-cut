@@ -703,7 +703,20 @@ export const AR = {
   'Dowel or broom handle': 'عصا أو مقبض مكنسة',
   'Power': 'القوة الانفجارية',
   'Shoulder': 'الكتف',
-  'Legs': 'الرجلان'
+  'Legs': 'الرجلان',
+
+  /* Watch how: each move on film (ADD-EXERCISE-VIDEOS.md, 9 Dec 2026) */
+  'Watch how': 'شاهد الطريقة',
+  "Follow the app's cues if the video differs: ribs down, no arching.": 'اتبع إرشادات التطبيق إن اختلف الفيديو: الأضلاع إلى الأسفل، ودون تقوّس.',
+  'Watch how: {n}, {by}': 'شاهد الطريقة: {n}، {by}',
+  'Find a video': 'ابحث عن فيديو',
+  'Find a video: {n}': 'ابحث عن فيديو: {n}',
+  'YouTube search': 'بحث في يوتيوب',
+  'Needs internet': 'يحتاج إلى الإنترنت',
+  '{n} videos': 'عدد المقاطع: {n}',
+  'Wrist extension': 'مدّ الرسغ',
+  'Wrist rotations': 'تدوير الرسغ',
+  'The video shows the knee hug only. Follow the cues for the leg extension.': 'يعرض الفيديو ضمّ الركبة فقط. اتبع الإرشادات في مدّ الرجل.'
 };
 
 export const AR_DATA = {

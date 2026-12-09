@@ -900,3 +900,77 @@ details[open] .chev{transform:rotate(45deg)}
 [dir=rtl] .cues b{text-align:right}
 /* Wide screen: the Train title wraps before it reaches the session letter */
 @media (min-width:900px){.train-hero .vttl{max-width:calc(var(--u)*540);text-wrap:balance}}
+
+/* ---------- Watch how: each move on film ----------
+   A framed thumbnail with the play ring, "Watch how" in the title face and the channel under it; the line about the
+   cues sits below. Offline (html.offline) or when YouTube's thumbnail fails, the frame stays and the picture goes. */
+.watch{margin:calc(var(--u)*26) var(--m) 0;display:grid;gap:calc(var(--u)*10)}
+.wcard{position:relative;display:grid;grid-template-columns:calc(var(--w)*146) minmax(0,1fr) auto;align-items:center;column-gap:calc(var(--w)*14);padding:calc(var(--w)*6);padding-inline-end:calc(var(--w)*14);border-radius:calc(var(--u)*3);background:linear-gradient(100deg,rgba(var(--lic),.11),rgba(var(--lic),.025) 62%);box-shadow:inset 0 0 0 1px var(--edge2);color:var(--bone);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s ease}
+.wthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:calc(var(--u)*2);overflow:hidden;background:radial-gradient(120% 100% at 50% 35%,var(--bk3),var(--bk2))}
+.wthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.04) brightness(.84);transition:filter .3s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.wthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(var(--bkc),.5),rgba(var(--bkc),0) 58%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-radius:inherit;pointer-events:none}
+.wplay{position:absolute;z-index:1;left:50%;top:50%;width:calc(var(--u)*40);height:calc(var(--u)*40);transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:rgba(var(--bkc),.5);box-shadow:inset 0 0 0 1.5px var(--bone),0 4px 14px rgba(0,0,0,.45);transition:background-color .2s ease,box-shadow .2s ease}
+.wplay svg{width:48%;height:48%;fill:var(--bone);transition:fill .2s ease}
+.find .wplay svg{fill:none;stroke:var(--bone);stroke-width:2.2;stroke-linecap:round;margin:0;transition:stroke .2s ease}
+.wtxt{display:grid;gap:calc(var(--u)*3);min-width:0}
+.wtxt b{font-family:var(--serif);font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 9;font-size:calc(var(--u)*21);line-height:1.08}
+.wpart{font-size:max(14px,calc(var(--u)*14.5));font-weight:500;line-height:1.2;color:var(--li)}
+.wby{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcard .wby{white-space:normal;line-height:1.25}
+.woff{display:none;color:#FFB2A6}
+.wgo{display:grid;place-items:center}
+.wgo svg{width:18px;height:18px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .wgo svg{transform:scaleX(-1)}
+.wnote{margin:0;font-size:max(13px,calc(var(--u)*13.5));line-height:1.42;color:var(--dim)}
+.wnote.own{color:var(--bone)}
+.wcard:active .wplay,.lvwatch:active .wplay,.wmini:active .wplay{background:var(--li);box-shadow:none}
+.wcard:active .wplay svg,.lvwatch:active .wplay svg,.wmini:active .wplay svg{fill:var(--ink)}
+.wcard.find:active .wplay svg,.lvwatch.find:active .wplay svg{fill:none;stroke:var(--ink)}
+.wcard:focus-visible,.lvwatch:focus-visible,.wmini:focus-visible{outline:2px solid var(--li);outline-offset:3px}
+.offline .wthumb img,.wthumb img.fail{display:none}
+.offline .wplay{opacity:.35;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.offline .woff{display:block}
+.offline .wby{display:none}
+.offline .wcard .wby{display:block}
+
+/* Live session: the chip in the top bar, beside End */
+.lvwatch{display:flex;align-items:center;gap:calc(var(--w)*9);min-height:44px;color:var(--bone);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lvwatch .wtxt{gap:1px;text-align:end}
+.lvwatch .wtxt b{font-family:var(--sans);font-weight:600;font-size:max(13.5px,calc(var(--u)*14));line-height:1.15;font-variation-settings:normal}
+.lvwatch .lab{font-size:max(11.5px,calc(var(--u)*12));max-width:calc(var(--w)*168)}
+.lvwatch .wthumb{flex:none;width:calc(var(--w)*78);box-shadow:0 0 0 1px var(--edge2)}
+.lvwatch .wplay,.wmini .wplay{width:26px;height:26px;box-shadow:inset 0 0 0 1.25px var(--bone)}
+.lvwatch.multi{gap:calc(var(--w)*6)}
+.lvwatch.multi .wthumb{width:calc(var(--w)*60)}
+.lvcuew{position:relative;display:grid;gap:calc(var(--u)*2)}
+.lvwnote{margin:0 var(--m);text-align:center;font-size:max(12px,calc(var(--u)*12.5));line-height:1.35;color:var(--dim);text-wrap:balance}
+
+/* The warm-up lines: a small thumbnail at the end of each, live and on Train */
+.wur{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(var(--w)*12);box-shadow:0 1px 0 var(--edge2)}
+.wur .wu{box-shadow:none}
+.wmini{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.wur .wmini .wthumb{width:calc(var(--w)*60)}
+.wthumb.none{background:none}
+.wthumb.none::after{display:none}
+.warm li{align-items:center}
+.warm li .wmini{flex:1;min-width:0;display:grid;grid-template-columns:calc(var(--w)*64) minmax(0,1fr);gap:calc(var(--w)*12);align-items:center;min-height:44px}
+.warm .wt{display:grid;gap:2px}
+.wsub{font-size:max(12px,calc(var(--u)*12.5));color:var(--li);font-weight:500}
+.wnote.wlist{padding:0 0 calc(var(--u)*10);padding-inline-start:calc(var(--w)*44)}
+@media (hover:hover){
+  .wcard:hover{box-shadow:inset 0 0 0 1px var(--edge)}
+  .wcard:hover .wthumb img,.lvwatch:hover .wthumb img,.wmini:hover .wthumb img{filter:none;transform:scale(1.035)}
+  .wcard:hover .wplay,.lvwatch:hover .wplay,.wmini:hover .wplay{background:var(--li);box-shadow:none}
+  .wcard:hover .wplay svg,.lvwatch:hover .wplay svg,.wmini:hover .wplay svg{fill:var(--ink)}
+  .wcard.find:hover .wplay svg,.lvwatch.find:hover .wplay svg{fill:none;stroke:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.wthumb img{transition:none}.wcard:hover .wthumb img,.lvwatch:hover .wthumb img,.wmini:hover .wthumb img{transform:none}}
+@media (min-width:900px){
+  .lvcuew{grid-column:1;grid-row:7}
+  .lvcuew .lvcue{grid-row:auto;grid-column:auto;margin:0}
+  .lvwnote{margin:0}
+  .wcard{grid-template-columns:calc(var(--u)*176) minmax(0,1fr) auto}
+}
+/* On Train the thumbnails make their own column, so the warm-up list drops its indent and the names get the room */
+.warm ol{padding-inline-start:0}
+.wnote.wlist{padding-inline-start:calc(var(--w)*76)}

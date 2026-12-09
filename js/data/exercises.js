@@ -17,6 +17,10 @@
                 body   bodyweight, optional added kg (also used for band moves, which have no kg)
                 none   nothing to record (mobility, the back routine)
               view, start and end brief the two-frame line drawing of each move.
+              video is the "Watch how" film: a YouTube video ID and its channel (by), or a list of them with a
+              part label when one move has two parts; note adds a line where the video covers only part of
+              the move. Every Programme 2 move has one (ADD-EXERCISE-VIDEOS.md, IDs checked 9 Dec 2026).
+              Swaps without one get a YouTube search instead; Programme 1's retired moves get neither.
    ALTS       programme move id -> 1 to 3 swaps, best match first, as UPDATE-PROGRAMME.md lists them. */
 
 export const EQUIPMENT = [
@@ -69,6 +73,7 @@ export const EXERCISES = {
     cues: ['Feet shoulder-width, mid-platform', 'Lower back stays on the pad all the way', 'Stop before the hips curl, no arch at the top'],
     mistake: 'Lowering so deep that the hips curl off the pad and the lower back rounds.',
     tennis: 'Quad and glute strength to load the legs in your serve and push hard into your first step.',
+    video: { id: '6OApLJdHjps', by: 'RehabFix' },
     view: 'side',
     start: 'Seated in the leg press, torso reclined about 45° on the back pad, feet on the platform above and in front of the hips, legs straight with knees soft.',
     end: 'Same seat, knees bent to 90° and drawn towards the chest, platform lowered, hips and lower back still flat on the pad.'
@@ -102,6 +107,7 @@ export const EXERCISES = {
     cues: ['Bench at 30°, shoulder blades pinned back', 'Lower until dumbbells reach chest height', 'Press up and slightly in'],
     mistake: 'Flaring the elbows out to 90°, which loads the front of the shoulder instead of the chest.',
     tennis: 'Strengthens the chest and front shoulder that help accelerate the arm through the serve and forehand.',
+    video: { id: 'sh5ZsRpEZCw', by: 'All Strength Training' },
     view: 'side',
     start: 'Lying on a bench inclined 30°, feet flat on the floor, arms straight above the upper chest holding a dumbbell in each hand, palms facing forward.',
     end: 'Same bench, elbows bent and lowered just below the bench line at about 45° from the torso, dumbbells beside the upper chest, forearms vertical.'
@@ -146,6 +152,7 @@ export const EXERCISES = {
     cues: ['Neutral-grip handle, thighs locked under pad', 'Lead with the elbows, not the hands', 'Pull to the upper chest, lean back 10° at most'],
     mistake: 'Leaning far back and swinging, which turns it into a row driven by momentum.',
     tennis: 'The lats help accelerate your arm through the serve and smash; a neutral grip is easier on the shoulder.',
+    video: { id: 'KgZqDuNx7rI', by: 'Physique Development' },
     view: 'side',
     start: 'Seated at the pulldown, thighs under the pad, torso upright, arms fully extended overhead holding the neutral-grip handle, palms facing each other.',
     end: 'Torso leaning back about 10–15°, elbows bent and driven down beside the ribs, handle at the upper chest.'
@@ -157,6 +164,7 @@ export const EXERCISES = {
     cues: ['Kneel on the pad, neutral handles', 'Start from a full hang', 'Pull chest towards the handles'],
     mistake: 'Using so much assistance that sets finish easily, far more than two reps left in the tank.',
     tennis: 'Builds the pulling strength for full pull-ups, and the lats that help accelerate the arm in the serve.',
+    video: { id: 'aYPEH4WRo9Q', by: 'Travis Tarrant' },
     view: 'side',
     start: 'Kneeling on the assist pad, arms fully extended overhead gripping the neutral handles, body hanging vertically.',
     end: 'Elbows bent and pulled down to the ribs, chin above the handles, body still vertical, knees on the pad.'
@@ -212,6 +220,7 @@ export const EXERCISES = {
     cues: ['Slight bend in the elbows, ribs down', 'Raise until the arms reach shoulder height', 'Lead with the elbows, lower slowly'],
     mistake: 'Going too heavy and swinging the dumbbells up with the hips and traps.',
     tennis: 'Builds the side deltoids that keep the arm raised at serving height, adding shoulder endurance across long matches.',
+    video: { id: 'Y29xKcze8Ik', by: 'Physique Development' },
     view: 'front',
     start: 'Standing tall, feet hip-width, arms hanging at the sides holding a dumbbell in each hand, elbows slightly bent.',
     end: 'Arms raised out to the sides to shoulder height, elbows slightly bent and level with the hands, torso upright.'
@@ -278,6 +287,7 @@ export const EXERCISES = {
     cues: ['Heavy dumbbells, shoulders down and back', 'Walk tall, ribs down, short quick steps', 'Squeeze the handles hard throughout'],
     mistake: 'Picking dumbbells that are too light, so it becomes a walk instead of a grip and trunk test.',
     tennis: 'Builds grip strength and trunk bracing under load, the bracing that carries leg drive into your serve and groundstrokes.',
+    video: { id: '7PT4HVFtljk', by: 'Born Fitness' },
     view: 'side',
     start: 'Standing tall, feet hip-width, arms straight at the sides holding a heavy dumbbell in each hand, shoulders back.',
     end: 'Mid-stride walking forward, one foot ahead of the other, torso upright, dumbbells hanging still at the sides.'
@@ -324,6 +334,7 @@ export const EXERCISES = {
     cues: ['Dumbbells close to the legs, spine neutral', 'Push the hips back, knees soft', 'Squeeze the glutes to stand, no lean-back'],
     mistake: 'Leaning back at the top or letting the dumbbells drift forward, both of which load the lower back.',
     tennis: 'The same hamstring and glute work as the barbell version, building the braking strength you need to change direction.',
+    video: { id: 'hQgFixeXdZo', by: 'J2FIT Strength & Conditioning' },
     view: 'side',
     start: 'Standing tall, feet hip-width, knees soft, a dumbbell in each hand resting against the front of the thighs.',
     end: 'Hips pushed back, torso hinged forward to roughly 30° above horizontal with a flat back, knees slightly bent, dumbbells at mid-shin.'
@@ -368,6 +379,7 @@ export const EXERCISES = {
     cues: ['Shoulder blades squeezed back into the bench', 'Lower until dumbbells reach chest level', 'Feet planted, press up and in'],
     mistake: 'Dropping the dumbbells too deep with flared elbows, stretching the front of the shoulder under load.',
     tennis: 'Chest and triceps strength for the forward swing of the forehand and the acceleration phase of the serve.',
+    video: { id: 'sTYWWaunX8o', by: 'Born Fitness' },
     view: 'side',
     start: 'Lying flat on a bench, feet on the floor, arms straight above the chest holding a dumbbell in each hand.',
     end: 'Elbows bent and lowered to about 45° from the torso, dumbbells at chest level beside the chest, forearms vertical.'
@@ -390,6 +402,7 @@ export const EXERCISES = {
     cues: ['Hands just wider than the shoulders', 'Glutes squeezed, body in one straight line', 'Chest to a fist above the floor'],
     mistake: 'Shortening the range as fatigue sets in, so the last reps stop halfway down.',
     tennis: 'Pressing strength with the shoulder blades free to move, which keeps the serratus working for a healthy serving shoulder.',
+    video: { id: 'Ql8PKKsDE70', by: 'OPEX Fitness' },
     view: 'side',
     start: 'Plank on straight arms, hands on the floor just wider than the shoulders, body in one straight line from heels to head.',
     end: 'Elbows bent about 45° from the torso, chest a fist-height above the floor, body still straight.'
@@ -401,6 +414,7 @@ export const EXERCISES = {
     cues: ['Knee in line with the machine pivot', 'Curl the pad fully, squeeze hard', 'Lower slowly over three seconds'],
     mistake: 'Letting the hips lift and swinging the weight up instead of curling with the hamstrings alone.',
     tennis: 'Strengthens the hamstrings at the knee, which work hard to slow the leg in every sprint to the ball.',
+    video: { id: 'IOufFLwNOTU', by: 'Travis Tarrant' },
     view: 'side',
     start: 'Seated in the leg curl machine, back on the pad, thigh pad holding the thighs down, legs nearly straight with the roller behind the lower calves.',
     end: 'Same seat, knees bent past 90° with the roller pulled under the seat, thighs still pinned by the pad.'
@@ -434,6 +448,7 @@ export const EXERCISES = {
     cues: ['Pulley just above head height, rope', 'Pull the rope apart towards your eyes', 'Elbows high, ribs down, no leaning back'],
     mistake: 'Going too heavy and leaning back, turning it into a row that misses the rear shoulder.',
     tennis: 'Strengthens the rear shoulder and rotator cuff that slow your arm after every serve and are often weak in tennis players.',
+    video: { id: '7z65m-qWJrA', by: 'Horton Barbell' },
     view: 'side',
     start: 'Standing facing a pulley set just above head height, arms extended forward and up holding the rope ends, palms facing each other.',
     end: 'Same stance, elbows bent and pulled back high and out to the sides, hands beside the ears with the rope spread apart.'
@@ -544,6 +559,7 @@ export const EXERCISES = {
     cues: ['On your back, knees slightly bent and together', 'Bring the knees towards the chest, then back', 'Lower back stays down, no swinging'],
     mistake: 'Swinging the legs with momentum, which lifts and arches the lower back instead of working the abs.',
     tennis: 'Trains the same pelvis-curling ab action as the leg raise with no equipment, building the trunk flexion used in your serve.',
+    video: { id: 'nYcE7-Dhpzk', by: 'Born Fitness' },
     view: 'side',
     start: 'Lying on the back on the floor, arms flat by the sides, hips and knees bent to 90° with the shins parallel to the floor.',
     end: 'Same position, pelvis curled up so the hips lift off the floor, knees drawn towards the chest, shoulders still down.'
@@ -557,6 +573,7 @@ export const EXERCISES = {
     cues: ['Back foot laces-down on the bench', 'Slight forward lean, ribs down', 'Drive up through the front foot'],
     mistake: 'Setting the front foot too close to the bench, so the heel lifts and the knee takes over.',
     tennis: 'Builds single-leg strength and balance, which matches how you push off and land on court, one leg at a time.',
+    video: { id: '8kvZmrlOo2M', by: 'OPEX Fitness' },
     view: 'side',
     start: 'Split stance standing tall, front foot flat about a stride ahead of a flat bench, rear foot laces-down on the bench, dumbbells hanging at the sides.',
     end: 'Front knee bent to about 90° with the thigh near parallel, rear knee lowered towards the floor, torso upright with a slight forward lean.'
@@ -590,6 +607,7 @@ export const EXERCISES = {
     cues: ['Neutral grip, start from a dead hang', 'Ribs down, pull the elbows to the hips', 'Chin over the bar, then lower slowly'],
     mistake: 'Kicking and swinging to get the chin over, then dropping fast instead of lowering under control.',
     tennis: 'Builds lat and upper-back strength relative to your bodyweight, which helps power the serve and smash.',
+    video: { id: 'aYPEH4WRo9Q', by: 'Travis Tarrant' },
     view: 'front',
     start: 'Dead hang from the bar, arms fully straight overhead, hands just wider than the shoulders, palms facing away, legs straight below.',
     end: 'Elbows bent and pulled down to the sides of the ribs, chin above the bar, body vertical, legs still below.'
@@ -656,6 +674,7 @@ export const EXERCISES = {
     cues: ['Chest on a bench set at 30–45°', 'Arms hang straight, shoulders down', 'Pull the elbows back past the ribs'],
     mistake: 'Lifting the chest off the pad to cheat the last reps, which defeats the point of the support.',
     tennis: 'Strict upper-back work with the lower back supported, building the shoulder-blade control your serving shoulder relies on.',
+    video: { id: '0-DXJiceG-0', by: 'OPEX Fitness' },
     view: 'side',
     start: 'Lying face down on a bench inclined 30°, chest on the pad, feet on the floor, arms hanging straight down holding a dumbbell in each hand.',
     end: 'Same position, elbows bent and pulled back past the ribs, dumbbells beside the lower chest, chest still on the pad.'
@@ -667,6 +686,7 @@ export const EXERCISES = {
     cues: ['Pulley at chest height, one handle', 'Split stance, hips and chest square', 'Pull the elbow back, no twisting'],
     mistake: 'Twisting the torso to finish the pull instead of letting the shoulder blade move back.',
     tennis: 'One-arm rowing while the trunk resists rotation, training the back and anti-rotation control your strokes rely on.',
+    video: { id: 'g9_F5coemQ4', by: 'OPEX Fitness' },
     view: 'side',
     start: 'Standing in a staggered stance facing a pulley at chest height, torso upright, working arm extended forward holding the handle.',
     end: 'Same stance, working elbow bent and pulled back past the ribs, hand beside the lower chest, torso still square.'
@@ -700,6 +720,7 @@ export const EXERCISES = {
     cues: ['Palms face each other throughout', 'Elbows pinned at your sides', 'Curl to the shoulder, lower slowly'],
     mistake: 'Heaving with the back and shoulders on the last reps instead of keeping the elbows still.',
     tennis: 'Trains the brachialis and forearm as well as the biceps, all of which help brake the elbow in the serve.',
+    video: { id: 'nL3SedGG7X0', by: 'NASM' },
     view: 'side',
     start: 'Standing tall, arms straight at the sides holding a dumbbell in each hand, palms facing in, elbows by the ribs.',
     end: 'Elbows still by the ribs, forearms curled up with the palms still facing in, dumbbells at the front of the shoulders.'
@@ -722,6 +743,7 @@ export const EXERCISES = {
     cues: ['Pulley high, elbows pinned to sides', 'Push down to straight arms', 'Spread the rope apart at the bottom'],
     mistake: 'Letting the elbows drift forward so the lats and shoulders help push the weight down.',
     tennis: 'The triceps straighten your elbow as the arm accelerates into the serve and smash.',
+    video: { id: 'gCoPoVm63Rg', by: 'Syracuse Fitness Center' },
     view: 'side',
     start: 'Standing tall facing a high pulley, elbows bent to about 90° and tucked at the sides, hands holding the rope at chest height.',
     end: 'Elbows still at the sides, arms straight down, rope ends spread apart beside the thighs.'
@@ -791,6 +813,7 @@ export const EXERCISES = {
     cues: ['Sit tall, both knees bent to 90°', 'Hands behind you for support', 'Swing both knees to the other side, no arching'],
     mistake: 'Collapsing back onto the hands, which takes the hips out of the movement.',
     tennis: 'Trains the hip rotation you load into on an open-stance forehand.',
+    video: { id: '--xUoXrX-Qk', by: 'Tony Gentilcore' },
     view: 'side',
     start: 'Seated on the floor, torso upright, front leg bent 90° in front of the body, back leg bent 90° behind, hands lightly on the floor beside the hips.',
     end: 'Both knees swung over to the other side, torso still upright, leaning slightly over the new front shin.'
@@ -841,6 +864,7 @@ export const EXERCISES = {
     cues: ['Half-kneeling, front foot a hand-length from the wall', 'Drive the front knee forward past the toes', 'The heel stays on the floor'],
     mistake: 'Letting the heel lift or the arch roll in to fake the range.',
     tennis: 'Ankle range for a lower first step and less strain on the knees and Achilles.',
+    video: { id: 'NqgwyM9hXMI', by: 'Victoria Park Osteopaths' },
     view: 'side',
     start: 'Half-kneeling, back knee on the floor, front foot flat with the shin vertical, hands resting on the front knee.',
     end: 'Same position with the front knee driven forward well past the toes, heel still flat on the floor, torso upright.'
@@ -851,6 +875,7 @@ export const EXERCISES = {
     cues: ['On your back, a towel round one foot', 'Raise the straight leg until the thigh stretches', 'Other leg and lower back flat on the floor'],
     mistake: 'Bending the knee and lifting the hip to get the leg higher.',
     tennis: 'Hamstring length to reach low balls, and an easier hinge for the lower back in the serve.',
+    video: { id: 'Il1L75v6gq0', by: 'Ask Doctor Jo' },
     view: 'side',
     start: 'Lying on the back, both legs straight on the floor, a towel looped round one foot and held in both hands.',
     end: 'Same position with the towelled leg raised straight up towards vertical, the other leg flat on the floor.'
@@ -884,6 +909,7 @@ export const EXERCISES = {
     cues: ['On all fours, reach one arm to the ceiling', 'Then thread it under the other arm along the floor', 'Rest the shoulder and ear down, hips stay over the knees'],
     mistake: 'Letting the hips swing sideways, which turns the lower back instead of the upper back.',
     tennis: 'Upper-back rotation for the shoulder turn in groundstrokes and the serve.',
+    video: { id: 'ajI2-BV4h3o', by: 'Restore Physical Therapy' },
     view: 'side',
     start: 'On all fours, one arm reaching straight up to the ceiling, chest turned open.',
     end: 'Same knees, the reaching arm threaded under the body along the floor, that shoulder and the side of the head resting down.'
@@ -924,6 +950,7 @@ export const EXERCISES = {
     cues: ['Back, head and forearms against the wall', 'Slide the arms up without losing contact', 'Ribs down, lower back stays near the wall'],
     mistake: 'Arching the lower back off the wall to get the arms higher.',
     tennis: 'Shoulder-blade control for a clean, safe overhead position in the serve.',
+    video: { id: 'o0xx5gypKZc', by: 'Horton Barbell' },
     view: 'front',
     start: 'Standing with the back against a wall, arms in a goalpost: upper arms out at shoulder height, elbows bent 90°, forearms and backs of the hands on the wall.',
     end: 'Same stance, arms slid up the wall into a high V, elbows nearly straight, forearms still touching the wall.'
@@ -958,6 +985,7 @@ export const EXERCISES = {
     cues: ['Side-on to the wall, ball by the back hip', 'Drive from the hips, chest tall, arms long', 'Ribs down, no arching as you release'],
     mistake: 'Throwing with the arms and leaning back at the release, instead of turning the hips through first.',
     tennis: 'The same load and turn as a forehand: the back hip drives, the trunk follows and the arms only release.',
+    video: { id: 'CXu7YeWTptE', by: 'Premier Fitness Systems' },
     view: 'side',
     start: 'Standing side-on to a wall, feet wider than the shoulders, knees bent, weight on the back leg, a 3–4 kg medicine ball held low beside the back hip on straight arms.',
     end: 'Hips and chest turned to the wall, weight on the front leg, back heel up and pivoted, arms long at chest height as the ball leaves the hands, torso tall.'
@@ -1005,6 +1033,7 @@ export const EXERCISES = {
     cues: ['Step wide, sit back into that hip', 'Other leg straight, both feet flat', 'Chest tall, ribs down, dumbbell close'],
     mistake: 'Letting the knee of the bent leg cave inwards and the heel lift, instead of sitting the hips back over the foot.',
     tennis: 'Strength for the wide side step to a ball and the push back to the middle of the court.',
+    video: { id: 'dGdtmVq9RNc', by: 'Rehab My Patient' },
     view: 'front',
     start: 'Standing tall, feet hip-width, one dumbbell held vertically against the chest by its top end, elbows down.',
     end: 'Stepped wide to one side, that knee bent with the hips sat back and down over the foot, the other leg straight, chest upright, dumbbell still at the chest.'
@@ -1028,6 +1057,7 @@ export const EXERCISES = {
     cues: ['Towel under the elbow, elbow bent 90°', 'Rotate the forearm out, elbow stays put', 'Light weight, slow, shoulder down'],
     mistake: 'Swinging the elbow away from the side to move more weight, so the rotator cuff does little.',
     tennis: 'Strengthens the small muscles behind the shoulder that brake the arm after every serve and forehand.',
+    video: { id: 'vjUE_9BsPUU', by: 'Travis Tarrant' },
     view: 'front',
     start: 'Standing side-on to a pulley at elbow height, working arm on the far side, elbow bent 90° and held to the side on a rolled towel, forearm across the stomach holding the handle.',
     end: 'Same stance, forearm rotated out away from the body, elbow still on the towel, upper arm unmoved.'
@@ -1063,6 +1093,7 @@ export const EXERCISES = {
     cues: ['Lower back pressed flat into the floor', 'Reach one arm back, the opposite leg out', 'Breathe out, return, then switch sides'],
     mistake: 'Reaching the leg so low that the lower back peels off the floor and arches.',
     tennis: 'Trains the lower abs to hold the pelvis still while the limbs move, the control that stops the back arching on the serve.',
+    video: { id: 'bxn9FBrt4-A', by: 'NASM' },
     view: 'side',
     start: 'Lying on the back, lower back pressed into the floor, arms pointing straight up, hips and knees bent to 90° with the shins level.',
     end: 'One arm reached back beyond the head and the opposite leg extended straight just above the floor, lower back still flat.'
@@ -1075,6 +1106,7 @@ export const EXERCISES = {
     cues: ['Top knee on the bench, elbow under shoulder', 'Lift the hips into one straight line', 'Press the top leg down, ribs down'],
     mistake: 'Letting the hips sag or pike back, so the inner thigh of the top leg stops holding you up.',
     tennis: 'Strengthens the inner thigh that brakes every wide slide and lunge to the ball.',
+    video: { id: '0CJ3MWJ9kR4', by: 'Denver Sports Docs' },
     view: 'side',
     start: 'Lying on one side beside a flat bench, forearm on the floor under the shoulder, inside of the top knee on the bench, bottom leg on the floor beneath it, hips low.',
     end: 'Hips lifted so the body is one straight line from the shoulder to the top knee, bottom leg off the floor under the bench, held for 15–25 s.'
@@ -1112,6 +1144,7 @@ export const EXERCISES = {
     cues: ['Half-kneel facing a wall, ball at the chest', 'Ribs down, squeeze the back-leg glute', 'Throw hard from the chest, catch, reset'],
     mistake: 'Leaning back and arching to add force, instead of throwing from a still, braced trunk.',
     tennis: 'Trains the chest and arms to fire fast from a braced trunk, the quick push behind a punched volley or a blocked return.',
+    video: { id: 'ECr77FKKESw', by: 'Will Levy' },
     view: 'side',
     start: 'Half-kneeling about a metre from a wall, back knee down, torso upright, a medicine ball held at the chest in both hands, elbows bent.',
     end: 'Same kneel, arms driven straight forward at chest height, the ball released and hitting the wall, torso still upright.'
@@ -1136,6 +1169,7 @@ export const EXERCISES = {
     cues: ['Push off one leg, hop sideways to the other', 'Land soft, knee over the toes, hold 2 s', 'Hips back, chest tall, ribs down'],
     mistake: 'Hopping further than you can stop, so the landing knee caves in and you stumble out of it.',
     tennis: 'Trains the push-off and the stop of a wide sideways run, so you brake on the outside leg and recover for the next ball.',
+    video: { id: '1IukLCtNqvM', by: 'Garrett McLaughlin' },
     view: 'front',
     start: 'Balanced on the left leg, knee bent over the toes, hips back, right leg trailing out to the side with the foot just off the floor.',
     end: 'Landed a long hop to the right on the right leg, knee bent over the toes and held still, left leg trailing out to the side, foot off the floor.'
@@ -1160,6 +1194,7 @@ export const EXERCISES = {
     cues: ['Pressing-side knee down, bar at the shoulder', 'Squeeze the down-leg glute, ribs down', 'Press up and forward, reach long at the top'],
     mistake: 'Leaning back to finish the press, which arches the lower back instead of letting the shoulder blade move.',
     tennis: 'Trains pressing up on the angled path of the serve, with the trunk braced on one knee and no arch at the top.',
+    video: { id: 'hhWFiVUdFQQ', by: 'Train With Cuz' },
     view: 'side',
     start: 'Half-kneeling facing the landmine, the knee on the pressing side down, torso upright, the end of the bar held at the front of the shoulder, elbow below it.',
     end: 'Same kneel, pressing arm straight up and forward along the arc of the bar, bar end above and in front of the head, torso upright, leaning slightly into it.'
@@ -1186,6 +1221,7 @@ export const EXERCISES = {
     cues: ['Arms straight in front, hands shoulder-width', 'Pull the band apart until it meets the chest', 'Ribs down, shoulders away from the ears'],
     mistake: 'Shrugging and arching the lower back to stretch the band, instead of drawing the shoulder blades back.',
     tennis: 'Wakes up the rear shoulders and the muscles between the shoulder blades that slow the arm after every serve.',
+    video: { id: 'pASXdGKh-nc', by: 'OPEX Fitness' },
     view: 'front',
     start: 'Standing tall, feet hip-width, arms straight out in front at chest height holding a light band, hands about shoulder-width apart.',
     end: 'Same stance, arms swept out to the sides into a T at shoulder height, band stretched across the chest.'
@@ -1225,6 +1261,10 @@ export const EXERCISES = {
     cues: ['Forearm on the thigh, wrist past the knee', 'Palm down, raise the hand, lower over 3 s', 'Then 15 slow palm-up, palm-down turns'],
     mistake: 'Letting the dumbbell drop on the way down, which skips the slow lowering that does most of the work.',
     tennis: 'Builds the forearm muscles that hold the wrist firm on the backhand and take the shock of every ball through the elbow of the hitting arm.',
+    video: [
+      { id: '0-VJoF6Y4dU', by: 'Evolve Physical Therapy', part: 'Wrist extension' },
+      { id: '9XVf_yGLXNk', by: 'Pure Physiotherapy', part: 'Wrist rotations' }
+    ],
     view: 'side',
     start: 'Seated on the end of a bench, leaning forward, forearm resting along the thigh, palm down, the wrist just past the knee and bent down with a light dumbbell.',
     end: 'Same position, forearm still on the thigh, wrist bent up so the back of the hand and the dumbbell are raised.'
@@ -1249,6 +1289,7 @@ export const EXERCISES = {
     cues: ['Side-on, knee nearer the pulley down', 'Squeeze the down-leg glute, ribs down', 'Press out, hold 2 s, resist the twist'],
     mistake: 'Letting the hips sag back and the lower back arch, so the trunk stops resisting the turn.',
     tennis: 'Trains the trunk to stop rotation with the hips locked in, the stiffness that lets leg drive reach the racket.',
+    video: { id: '7JBR6JGE1hY', by: 'OPEX Fitness' },
     view: 'side',
     start: 'Half-kneeling side-on to a pulley set at chest height, torso upright, both hands holding the handle against the sternum.',
     end: 'Same kneel, arms pressed straight out in front of the sternum and held, torso and hips still square to the front.'
@@ -1262,6 +1303,7 @@ export const EXERCISES = {
     cues: ['Chest on the pad, bench at 30–45°', 'Thumbs up, raise straight arms into a Y', 'No arching to lift, chest stays on the pad'],
     mistake: 'Lifting the chest off the pad and arching the lower back to get the arms higher.',
     tennis: 'Strengthens the lower traps that keep the shoulder blade set as the arm reaches overhead to serve and smash.',
+    video: { id: 'BvwsWkgW2D4', by: 'Exercise Healthcare Australia' },
     view: 'side',
     start: 'Lying face down on a bench inclined 30–45°, chest on the pad, feet on the floor, arms hanging straight down holding light dumbbells.',
     end: 'Same position, arms raised straight up and forward in line with the body into a Y, thumbs up, chest still on the pad.'
@@ -1288,6 +1330,7 @@ export const EXERCISES = {
     cues: ['Push off the outside leg, jump sideways', 'Land soft on the other leg, hold 2 s', 'Knee over toes, ribs down, hips level'],
     mistake: 'Landing stiff-legged or with the knee caving in, then hopping to find balance instead of sticking the landing.',
     tennis: 'Trains the push and the brake of a wide recovery step, so you can stop on the outside leg and drive straight back to the middle.',
+    video: { id: 'Biqvx8sMuvs', by: 'Exercise Healthcare Australia' },
     view: 'front',
     start: 'Standing on one leg in a quarter squat at one side of the frame, the other knee lifted with its foot off the floor, torso leaning towards the jump, arms out a little.',
     end: 'Landed a long step to the side on the other leg, knee bent over the toes, hips level, free foot off the floor, arms out for balance, held still for 2 s.'
@@ -1351,6 +1394,7 @@ export const EXERCISES = {
     cues: ['Upper back on the bench, weight on the hips', 'Tuck the pelvis, chin tucked, ribs down', 'Stop at a straight line, never arch past'],
     mistake: 'Driving the hips past straight and arching the lower back to lift higher, instead of finishing with the glutes.',
     tennis: 'Builds glute strength at full hip extension, the push that drives you off the back foot into the serve and the first step.',
+    video: { id: 'vSA-EBNUb-M', by: 'Bret Contreras Glute Guy' },
     view: 'side',
     start: 'Seated on the floor with the upper back against the edge of a flat bench, knees bent, feet flat, a dumbbell or barbell across the hips, hips low.',
     end: 'Hips driven up until shoulders, hips and knees form one straight line, shins vertical, pelvis and chin tucked, upper back still on the bench.'
@@ -1386,6 +1430,7 @@ export const EXERCISES = {
     cues: ['Hold a support, dumbbell in the other hand', 'Rise high onto the ball of the foot', 'Pause at the top, lower over 3 s'],
     mistake: 'Bouncing through short reps, so the tendon springs the weight up and the calf does little.',
     tennis: 'Builds the calf strength behind the split-step and every push-off, and the endurance to last through long sessions on court.',
+    video: { id: '1D7s-VyLq0Y', by: 'Precision Nutrition' },
     view: 'side',
     start: 'Standing on one foot, the other foot lifted behind, one hand on an upright for balance, a dumbbell hanging in the other hand, heel on the floor.',
     end: 'Risen high onto the ball of the standing foot, heel lifted, body tall, dumbbell still at the side.'
@@ -1421,6 +1466,7 @@ export const EXERCISES = {
     cues: ['Elbow under the shoulder, feet stacked', 'Lift the hips into one straight line', 'Ribs down, glutes squeezed, breathe'],
     mistake: 'Letting the hips sag or drift back, so the body bends instead of holding a straight line.',
     tennis: 'Strengthens the side of the trunk that braces you when you plant the outside foot and turn on a wide ball.',
+    video: { id: '44ND4bOB-T0', by: 'NASM' },
     view: 'front',
     start: 'Lying on one side, propped on the forearm with the elbow under the shoulder, legs straight and stacked, hips resting on the floor.',
     end: 'Hips lifted so the body makes one straight line from the feet to the head, top arm reaching to the ceiling, held.'
@@ -1436,6 +1482,7 @@ export const EXERCISES = {
     cues: ['On your back, hug one knee to the chest', 'Other knee in, then push the leg out straight', 'Ribs down, lower back flat on the floor'],
     mistake: 'Kicking the leg out fast and low, so the lower back lifts off the floor.',
     tennis: 'Lengthens the hamstrings and eases the lower back, which tighten from bending low for wide and short balls.',
+    video: { id: 'ORy3oFGFCLw', by: 'Virginia Mason Franciscan Health', note: 'The video shows the knee hug only. Follow the cues for the leg extension.' },
     view: 'side',
     start: 'Lying on the back, one knee hugged to the chest with both arms, the other knee drawn up towards the chest with the shin level.',
     end: 'Same hug, the other leg pushed out straight at about 40° from the floor, heel leading, lower back still flat on the floor.'
@@ -1446,6 +1493,7 @@ export const EXERCISES = {
     cues: ['On your back, hands under the lower back', 'Press the lower back down onto the hands', 'Hold 5 s, breathing; hips stay down'],
     mistake: 'Pushing through the feet so the hips lift, instead of flattening the back with the lower abs.',
     tennis: 'Teaches the lower abs to hold the pelvis level, the position that keeps the lower back out of an arch as you reach up to serve.',
+    video: { id: '44D6Xc2Fkek', by: 'Rehab My Patient' },
     view: 'side',
     start: 'Lying on the back, knees bent and feet flat, hands flat under the lower back, a small natural gap between the lower back and the floor.',
     end: 'Same position, the lower back pressed down onto the hands so the gap closes, hips and shoulders still on the floor.'
@@ -1456,6 +1504,7 @@ export const EXERCISES = {
     cues: ['Back against a wall, feet a short step out', 'Press the lower back into the wall for 5 s', 'Rest 5 s; ribs down, keep breathing'],
     mistake: 'Pushing the shoulders back into the wall instead of tilting the pelvis with the lower abs.',
     tennis: 'Carries the flat-back position into standing, the posture to hold in the ready position and as you reach up to serve.',
+    video: { id: 'QIBQFR4CG6w', by: 'Rehab My Patient' },
     view: 'side',
     start: 'Standing with the back against a wall, feet a short step out, knees soft, head, upper back and buttocks on the wall, a gap behind the lower back.',
     end: 'Same stance, the pelvis tilted under so the lower back presses flat into the wall and the gap closes.'
@@ -1469,6 +1518,7 @@ export const EXERCISES = {
     cues: ['Squeeze the glute of the back leg', 'Tuck the tailbone, torso upright, ribs down', 'Stretch from the tuck, not by leaning forward'],
     mistake: 'Pushing the hips forward into a lunge and letting the lower back arch, which loses the stretch.',
     tennis: 'Lengthens the front of the hip that shortens from split-steps and sitting, so the reach of the serve does not pull the lower back into an arch.',
+    video: { id: 'KiTGo4L4Bgg', by: 'nathan keaney' },
     view: 'side',
     start: 'Half-kneeling on a mat, back knee on the floor under the hip, front foot flat with the shin vertical, hands on the hips, torso upright.',
     end: 'Same kneel, back glute squeezed and pelvis tucked under, hips eased a few centimetres forward, torso still upright.'
@@ -1479,6 +1529,7 @@ export const EXERCISES = {
     cues: ['On your back, one ankle across the other knee', 'Pull the bottom thigh gently towards you', 'Head down, back relaxed'],
     mistake: 'Lifting the head and shoulders to pull harder, so the neck and back tense instead of the hip letting go.',
     tennis: 'Frees the outer hip and glute that take the load on every wide stop and change of direction.',
+    video: { id: 'vDBG5ThaCFM', by: 'Advanced Movement' },
     view: 'side',
     start: 'Lying on the back, head down, one foot flat with the knee bent, the other ankle crossed over that knee with its own knee falling out to the side.',
     end: 'Same cross, the bottom foot lifted and its thigh drawn towards the chest with the hands behind it, head and back still relaxed on the floor.'
@@ -1489,6 +1540,7 @@ export const EXERCISES = {
     cues: ['On all fours, one leg straight out to the side', 'Rock the hips back slowly, back flat', 'Stop before the lower back rounds or arches'],
     mistake: 'Rocking back further than the hips allow, so the lower back rounds or arches to find the range.',
     tennis: 'Inner-thigh range for wide lunges to the side and low, stretched reaches on defence.',
+    video: { id: 'uZyLZDxcD38', by: 'The Doctors of Physical Therapy' },
     view: 'front',
     start: 'On hands and knees, seen head-on: hands under the shoulders, one knee under the hip, the other leg straight out to the side with the foot flat, back flat.',
     end: 'Hips rocked back towards the kneeling heel, hands still down, the straight leg lower and wider, back still flat.'
@@ -1499,6 +1551,7 @@ export const EXERCISES = {
     cues: ['Hips back to the heels to lock the lower back', 'One hand behind the head, elbow down', 'Turn the elbow up from the upper back'],
     mistake: 'Letting the hips drift forward off the heels, so the lower back twists instead of the upper back.',
     tennis: 'Upper-back rotation for the shoulder turn in every groundstroke, with the lower back held still.',
+    video: { id: 'aFUhPd7cEGk', by: 'Gotham Physical Therapy' },
     view: 'side',
     start: 'Kneeling, hips sat back towards the heels, one hand on the floor ahead, the other hand behind the head with the elbow pointing down.',
     end: 'Same position, the elbow turned up towards the ceiling, chest open, eyes following the elbow, hips still back.'
@@ -1509,6 +1562,7 @@ export const EXERCISES = {
     cues: ['Hitting arm first, across at shoulder height', 'The other forearm pulls it in above the elbow', 'Shoulder down, ribs down, no twisting'],
     mistake: 'Shrugging the shoulder up towards the ear or twisting the body to get the arm further across.',
     tennis: 'Eases the back of the serving shoulder, which tightens from slowing the arm down after every serve and overhead.',
+    video: { id: 'veZWtNGOxhE', by: 'BSR Physical Therapy' },
     view: 'front',
     start: 'Standing tall, feet hip-width, arms relaxed by the sides.',
     end: 'The hitting arm straight across the chest at shoulder height, the other forearm hooked over it just above the elbow and pulling it in, shoulders level.'
@@ -1522,6 +1576,7 @@ export const EXERCISES = {
     cues: ['Split stance, back knee bent, back heel up', 'Tuck the pelvis and squeeze the back glute', 'No leaning back; ribs stay down'],
     mistake: 'Leaning back to feel more stretch, which arches the lower back and takes the stretch off the hip.',
     tennis: 'The same hip flexor stretch standing up, so it fits courtside before play and between sets.',
+    video: { id: '8vVhpQG9Mmo', by: 'Freedom Physical Therapy Services' },
     view: 'side',
     start: 'Standing in a long split stance, front knee soft, back knee bent with the heel up, hands on the hips, torso upright.',
     end: 'Back glute squeezed and pelvis tucked, hips a little lower and further forward, back knee bent further, torso still upright.'
@@ -1532,6 +1587,7 @@ export const EXERCISES = {
     cues: ['Knees bent, dowel held above the chest', 'Reach it overhead with straight arms', 'Lower back stays flat; stop before it lifts'],
     mistake: 'Reaching further than the back allows, so the ribs flare and the lower back lifts off the floor.',
     tennis: 'Trains the arms to go fully overhead while the lower back stays flat, the shape of a safe serve and smash.',
+    video: { id: 'eOek0lTNEBA', by: 'Movement Professional' },
     view: 'side',
     start: 'Lying on the back, knees bent and feet flat, a dowel held in both hands on straight arms above the chest.',
     end: 'Same position, the straight arms lowered overhead behind the head towards the floor, lower back still flat on the floor.'
@@ -1542,6 +1598,7 @@ export const EXERCISES = {
     cues: ['Forearm on the frame, elbow at shoulder height', 'Staggered stance, step through slowly', 'Ribs down, no arching to go further'],
     mistake: 'Pushing the chest forward so the ribs flare and the lower back arches, instead of stepping through.',
     tennis: 'Opens the chest and the front of the shoulder that forehands and serves pull forward, so the shoulder sits back and turns freely.',
+    video: { id: 'B9uY01NoqBg', by: 'Baptist Health' },
     view: 'side',
     start: 'Standing in a doorway in a staggered stance, one forearm upright on the door frame with the elbow at shoulder height.',
     end: 'Stepped through onto the front foot, the forearm still on the frame and the arm now behind the body, torso upright with the ribs down.'
@@ -1552,6 +1609,7 @@ export const EXERCISES = {
     cues: ['Arm straight out in front, elbow straight', 'Fingers up, palm out: ease them back', 'Fingers down: ease the back of the hand in'],
     mistake: 'Bending the elbow, which takes the stretch off the forearm.',
     tennis: 'Keeps the forearm muscles that grip the racket and absorb every impact long and supple.',
+    video: { id: 'rQlDHgTUbO0', by: 'BodyWork' },
     view: 'side',
     start: 'Standing tall, one arm straight out in front at shoulder height, fingers pointing up, the other hand easing them back towards the body.',
     end: 'Same straight arm with the wrist bent down, fingers pointing at the floor, the other hand easing the back of the hand towards the body.'

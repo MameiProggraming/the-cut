@@ -6,6 +6,7 @@ import { openLayer } from './sheet.js';
 import { pair, still } from './figure.js';
 import { muscleMap, sessionMuscles } from './muscle.js';
 import { PLAN, PHASES, RULES, DOCTOR, WARMUP, V1, GYM_TIME } from './data/program.js';
+import { watchBlock, watchMini, NOTE } from './video.js';
 
 let root, ctx, sel = null;
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
@@ -128,7 +129,11 @@ function moveRows(rs) {
 function warmBlock() {
   return h('details.warm', null,
     h('summary', null, h('span.num.ix', { text: 'W' }), h('span', null, h('span.nm', { text: t('Warm-up') }), h('span.lab', { text: t('Before every gym session') })), h('span.rp', null, h('span.num', { text: '8 min' }))),
-    h('ol', null, ...WARMUP.map(w => h('li', null, h('span', { text: t(w.text) }), h('span.num', { text: t(w.dose) })))));
+    h('ol', null, ...WARMUP.map(w => h('li' + (w.video ? '.wv' : ''), null,
+      w.video ? watchMini(w.video, t(w.text), h('span.wt', null, h('span', { text: t(w.text) }), h('span.wsub', { text: t('Watch how') + ' · ' + w.video.by })))
+        : h('span.wmini', null, h('span.wthumb.none'), h('span.wt', null, h('span', { text: t(w.text) }))),
+      h('span.num', { text: t(w.dose) })))),
+    h('p.wnote.wlist', { text: t(NOTE) }));
 }
 
 function render() {
@@ -238,6 +243,7 @@ function fill(b, id, o) {
       h('button', { type: 'button', 'aria-label': t('More weight'), html: PLUS, onclick: () => setKg(loadStep(e)) })),
     sug ? h('p.upnote', { text: t('Every set reached {r} last time. Ready for {w}.', { r: topRep(move), w: loadLabel(e, sug.to) }) }) : null,
     h('ol.cues', null, ...cues.map((c, n) => h('li', null, h('b.num', { text: String(n + 1) }), h('span', { text: c })))),
+    watchBlock(e),
     h('div.exnote', null, h('span.lab', { text: t('The most common mistake') }), h('p', { text: tr('exercises', e.id, 'mistake', e.mistake) })),
     h('div.exnote', null, h('span.lab', { text: t('On court') }), h('p', { text: tr('exercises', e.id, 'tennis', e.tennis) })),
     move && ALTS[orig] ? alts(b, e, o) : null);

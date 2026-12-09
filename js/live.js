@@ -9,6 +9,7 @@ import { play } from './figure.js';
 import { moveEx, repsText, loadLabel, loadUnit, loadStep, sessName, sessLabel, openExercise, blkLabel, topRep, nextStep, suggestion } from './train.js';
 import { WARMUP, RULES } from './data/program.js';
 import { shareCanvas } from './card.js';
+import { watchChip, watchMini, filmsOf, NOTE } from './video.js';
 
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
 let lock = null, redraw = null;
@@ -19,6 +20,8 @@ async function wake(on) {
     else if (!on && lock) { await lock.release(); lock = null; }
   } catch (e) { lock = null; }
 }
+/* The "Watch how" chip sits in the top bar beside End, and changes with the move */
+function chip(st, e) { const r = st.layer && qs('.lbar-r', st.layer); if (r) r.replaceChildren(...[e ? watchChip(e) : null].filter(Boolean)); }
 /* Floor moves (mobility and the back routine) run on taps and holds, with no weight and no rest */
 const isFloor = (s, m, e) => !!(s.mob || m.br || (e && e.kind === 'mobility'));
 const left = (st, k) => st.sets[k].some(v => !v);
@@ -70,8 +73,10 @@ export function startLive(s0) {
 /* The warm-up: eight minutes, ticked off by tapping, never in the way */
 function drawWarm(b, s, st) {
   const go = () => { st.i = Math.max(0, st.sets.findIndex(x => x.some(v => !v))); draw(b, s, st); };
-  const items = WARMUP.map(w => h('button.wu', { type: 'button', 'aria-pressed': 'false', onclick: (ev) => { const on = ev.currentTarget.getAttribute('aria-pressed') !== 'true'; ev.currentTarget.setAttribute('aria-pressed', String(on)); sound('click'); } },
-    h('span', { html: CHECK }), h('span.wt', { text: t(w.text) }), h('span.num', { text: t(w.dose) })));
+  chip(st, null);
+  const items = WARMUP.map(w => h('div.wur', null, h('button.wu', { type: 'button', 'aria-pressed': 'false', onclick: (ev) => { const on = ev.currentTarget.getAttribute('aria-pressed') !== 'true'; ev.currentTarget.setAttribute('aria-pressed', String(on)); sound('click'); } },
+    h('span', { html: CHECK }), h('span.wt', { text: t(w.text) }), h('span.num', { text: t(w.dose) })),
+    w.video ? watchMini(w.video, t(w.text)) : h('span.wmini', null, h('span.wthumb.none'))));
   add(b, h('div.lv.lvwarm', null,
     h('div.lvbg', null, h('img', { src: 'art/gym-p0.webp', alt: '' })),
     h('div.lvprog', null, h('i.now'), ...s.moves.map(m => h('i' + (m.br ? '.br' : '')))),
@@ -80,7 +85,7 @@ function drawWarm(b, s, st) {
       h('h2', { text: t('Warm-up') }),
       h('div.meta', null, h('span.num', { text: '8 min' }), h('span.lab', { text: t('Easy, then build') }))),
     h('div.wul', null, ...items),
-    h('p.wurule', { text: tr('rules', 'back', 'v', RULES.back) }),
+    h('p.wurule', null, h('span', { text: tr('rules', 'back', 'v', RULES.back) }), ' ', h('span', { text: t(NOTE) })),
     h('div.lvacts', null, h('button.ghost', { type: 'button', text: t('Skip'), onclick: go }), h('button.go', { type: 'button', html: '<span>' + t('First move') + '</span>', onclick: go }))));
 }
 
@@ -90,6 +95,7 @@ function draw(b, s, st) {
   if (st.i < 0) { drawWarm(b, s, st); return; }
   const m = s.moves[st.i], e = moveEx(s, st.i), sets = st.sets[st.i];
   st.ex = e.id;
+  chip(st, e);
   const floor = isFloor(s, m, e), inBr = m.br && !s.back;
   if (st.layer) { st.layer.style.setProperty('--li', inBr ? BACK.light : s.light); st.layer.style.setProperty('--lic', inBr ? BACK.lic : s.lic); }
   const lw = lifts.get(e.id);
@@ -143,7 +149,7 @@ function draw(b, s, st) {
         h('span.lab', { text: (inBr ? t('Back routine') : sessLabel(s)) + '  ·  ' + t('{n} of {of}', { n: pos, of: count }) + (tag && !inBr ? '  ·  ' + tag : '') }),
         h('h2', { text: exName(e) }),
         h('div.meta', null, h('span.num', { text: repsText(m, true) }), h('span.lab', { text: restLab }), eff ? h('span.lab', { text: eff }) : null, m.hint && e.id === m.ex ? h('span.lab', { text: t(m.hint) }) : null)),
-      fig, cue,
+      fig, h('div.lvcuew', null, cue, filmsOf(e).length ? h('p.lvwnote', { text: t(NOTE) }) : null),
       h('div.lvsets', null, ...setBtns),
       floor || e.load === 'none' ? null : h('div.lvweight', null, h('button', { type: 'button', 'aria-label': t('Less weight'), html: MINUS, onclick: () => bump(-loadStep(e)) }), h('div.v', null, val, vlab, sugEl, topB), h('button', { type: 'button', 'aria-label': t('More weight'), html: PLUS, onclick: () => bump(loadStep(e)) })),
       nx >= 0 ? h('button.lvnext', { type: 'button', onclick: () => go(nx) }, h('span.lab', { text: s.moves[nx].br && !m.br && !s.back ? t('Then the back routine') : pIdx === nx ? t('Then {b}', { b: s.moves[nx].blk }) : t('Next') }), h('b', { text: exName(moveEx(s, nx)) }), h('span.num', { text: repsText(s.moves[nx]) })) : h('div.lvnext', null, h('span.lab', { text: t('Last move. Then the session is done.') })),
@@ -247,7 +253,7 @@ function buildLeader(b, s, st) {
 }
 
 function finish(b, s, st) {
-  st.stopFig(); clearInterval(st.timer);
+  st.stopFig(); clearInterval(st.timer); chip(st, null);
   const n = weekNo();
   day.patch(d => { d.done = s.id; });
   const w = wk.mark(n, s.mob ? s.id + ':' + dow() : s.id);
